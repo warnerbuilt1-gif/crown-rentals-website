@@ -16,7 +16,7 @@ export default function AreaPage({ area }: { area: Area }) {
   const description =
     area.slug === 'anaconda-mt'
       ? area.lead
-      : `Rent a skid steer, boom lift, and compaction in ${area.city}, MT. ${SITE_DELIVERY_LINE} Call Crown Rentals.`
+      : `Rent a skid steer, mini excavator, boom lift, and compaction in ${area.city}, MT. ${SITE_DELIVERY_LINE} Call Crown Rentals.`
 
   return (
     <>

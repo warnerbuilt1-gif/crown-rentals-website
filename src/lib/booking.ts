@@ -84,22 +84,32 @@ export type QuoteResult = {
 export function buildQuote(items: FleetItem[], days: number, delivery: boolean): QuoteResult {
   const weeks = Math.floor(days / 7)
   const rest = days % 7
+  const callItems = items.filter((item) => item.dailyRate == null)
   const rental = items.reduce((sum, item) => {
+    if (item.dailyRate == null) return sum
     const weekly = item.dailyRate * SITE_WEEKLY_DAYS
     return sum + weeks * weekly + rest * item.dailyRate
   }, 0)
-  const deposit = items.reduce((sum, item) => sum + item.deposit, 0)
+  const deposit = items.reduce((sum, item) => sum + (item.deposit ?? 0), 0)
+  const depositKnown = items.every((item) => item.deposit != null)
   const deliveryFee = delivery ? SITE_DELIVERY_FEE : 0
   const due = rental + deliveryFee
   const names = items.map((item) => item.name).join(', ') || 'Choose equipment'
+  const callNames = callItems.map((item) => item.name).join(', ')
   const lines = [
     { label: 'Equipment', value: names },
     { label: 'Days', value: String(days) },
     weeks > 0 ? { label: 'Week billing', value: `${weeks} × ${SITE_WEEKLY_DAYS}-day week` } : null,
-    { label: 'Rental', value: formatUsd(rental) },
+    {
+      label: 'Rental',
+      value: callItems.length === 0 ? formatUsd(rental) : rental === 0 ? 'Call for rate' : `${formatUsd(rental)} plus ${callNames} (call for rate)`,
+    },
     { label: 'Delivery', value: SITE_DELIVERY_LINE },
-    { label: 'Deposit hold', value: formatUsd(deposit) },
-    { label: 'Est. due', value: formatUsd(due) },
+    {
+      label: 'Deposit hold',
+      value: depositKnown ? formatUsd(deposit) : deposit === 0 ? 'Call for deposit' : `${formatUsd(deposit)} plus call for ${callNames}`,
+    },
+    { label: 'Est. due', value: callItems.length ? 'Call to confirm' : formatUsd(due) },
   ].filter(Boolean) as { label: string; value: string }[]
 
   return { days, rental, deliveryFee, deposit, due, lines }

@@ -23,7 +23,7 @@ export default function Hero() {
         Equipment rental in Anaconda, MT
       </h1>
       <p className="hero-lead">
-        {SITE_TAGLINE} Rent a Cat 242D3 with attachments, a Genie Z-34/22, compaction, and concrete finishing tools
+        {SITE_TAGLINE} Rent a Cat 242D3 with attachments, a Cat 305.5E, a Genie Z-34/22, compaction, and concrete finishing tools
         from Neal&apos;s yard in {SITE_CITY}.
       </p>
       <div className="hero-actions">
@@ -33,7 +33,7 @@ export default function Hero() {
         <ReserveButton className="btn-secondary" />
         <PhoneLink className="btn-secondary" />
       </div>
-      <p className="hero-note">Skid steer · Z-boom · Compaction · Concrete tools</p>
+      <p className="hero-note">Skid steer · Mini excavator · Z-boom · Compaction · Concrete tools</p>
     </section>
   )
 }

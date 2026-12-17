@@ -18,7 +18,7 @@ export default function Home() {
     <>
       <Seo
         title={`${SITE_NAME} | Equipment Rental in Anaconda & Butte, MT`}
-        description={`Neal Warner rents a skid steer, boom lift, compaction, and concrete tools from Anaconda, MT. ${SITE_DELIVERY_LINE}`}
+        description={`Neal Warner rents a skid steer, mini excavator, boom lift, compaction, and concrete tools from Anaconda, MT. ${SITE_DELIVERY_LINE}`}
         path="/"
       />
       <Header />

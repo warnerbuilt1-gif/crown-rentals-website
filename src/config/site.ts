@@ -33,7 +33,7 @@ export const SITE_MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=21
 
 export const EQUIPMENT_CATEGORIES = [
   { id: 'all', label: 'All', blurb: 'Everything currently on the lot.' },
-  { id: 'earthmoving', label: 'Earthmoving', blurb: 'Skid steer, trench roller, and plate compactor.' },
+  { id: 'earthmoving', label: 'Earthmoving', blurb: 'Skid steer, mini excavator, trench roller, and plate compactor.' },
   { id: 'lifts', label: 'Lifts', blurb: 'Genie boom for siding, paint, and overhead work.' },
   { id: 'landscaping', label: 'Landscaping', blurb: 'Skid steer and plate, with rake, cutter, and sweeper.' },
   { id: 'concrete', label: 'Concrete', blurb: 'Power trowel, saw, and the finish kit.' },
@@ -123,6 +123,32 @@ export const FLEET = [
     imagePosition: 'center center',
     fit: 'contain',
     alt: 'Caterpillar 242D3 skid steer loader',
+  },
+  {
+    slug: 'excavator',
+    name: 'Cat 305.5E',
+    kicker: 'Excavator',
+    category: 'excavator',
+    groups: ['earthmoving'],
+    featured: false,
+    status: 'Available now',
+    dailyRate: null,
+    deposit: null,
+    summary: 'Caterpillar 305.5E · 44.1 hp · 11,958 lb · 12 ft 8 in dig depth',
+    details:
+      'Caterpillar 305.5E. Net power 44.1 hp. Operating weight 11,958 lb. Maximum reach 19 ft 9 in. Maximum dig depth 12 ft 8 in. Thumb and coupler.',
+    specs: [
+      { label: 'Dimensions', value: '19 ft 9 in reach' },
+      { label: 'Weight', value: '11,958 lb operating' },
+      { label: 'Power', value: '44.1 hp' },
+      { label: 'Dig depth', value: '12 ft 8 in' },
+      { label: 'Towing', value: `Trailer it. ${SITE_DELIVERY_LINE}` },
+    ],
+    image: '/cat-3055e.jpg',
+    gallery: ['/cat-3055e.jpg'],
+    imagePosition: 'center center',
+    fit: 'contain',
+    alt: 'Caterpillar 305.5E mini excavator',
   },
   {
     slug: 'z-boom',
@@ -345,6 +371,14 @@ const MACHINE_FACTS: Record<
     width: '66 in wide',
     goodFor: ['Grading', 'Trenching', 'Loading'],
   },
+  excavator: {
+    rentalLabel: 'Mini Excavator',
+    weight: '11,958 lb operating',
+    horsepower: '44.1 hp',
+    depth: '12 ft 8 in',
+    fuel: 'Diesel',
+    goodFor: ['Trenching', 'Footings', 'Digging'],
+  },
   'z-boom': {
     rentalLabel: 'Boom Lift',
     lift: '500 lb capacity',
@@ -441,7 +475,7 @@ export const HOME_FAQS = [
   {
     question: 'What can I rent right now?',
     answer:
-      'The current fleet is the skid steer, a 35-foot Z-boom, an MQ RAMMAX trench roller, a Third Coast plate, and concrete tools — Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call Neal to confirm what is on the lot for your dates.',
+      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a 35-foot Z-boom, an MQ RAMMAX trench roller, a Third Coast plate, and concrete tools — Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call Neal to confirm what is on the lot for your dates.',
   },
   {
     question: 'Do attachments come with the skid steer?',
@@ -486,6 +520,12 @@ export const JOB_GUIDES = [
     label: 'Dirt, gravel, driveway',
     hint: 'Loader work',
     slugs: ['skid-steer'],
+  },
+  {
+    id: 'dig',
+    label: 'Dig, trench, footings',
+    hint: 'Mini excavator',
+    slugs: ['excavator'],
   },
   {
     id: 'reach',
@@ -590,7 +630,7 @@ export const CONTRACT_TERMS = [
 export function machineSeo(slug: string) {
   const machine = FLEET.find((item) => item.slug === slug)
   const label = machineRentalLabel(slug)
-  const rate = machine ? `${formatUsd(machine.dailyRate)} a day` : 'Call for price'
+  const rate = machine?.dailyRate == null ? 'Call for the day rate' : `${formatUsd(machine.dailyRate)} a day`
   const rental =
     label === 'Knee Boards'
       ? 'Rent knee boards'
@@ -632,7 +672,7 @@ export const SERVICE_AREAS = [
     slug: 'butte-mt',
     path: '/equipment-rental-butte-mt/',
     city: 'Butte',
-    lead: `Crown Rentals delivers from the Anaconda yard to Butte. Skid steer, boom, trench roller, plate, and concrete tools. ${SITE_DELIVERY_LINE}`,
+    lead: `Crown Rentals delivers from the Anaconda yard to Butte. Skid steer, mini excavator, boom, trench roller, plate, and concrete tools. ${SITE_DELIVERY_LINE}`,
   },
   {
     slug: 'deer-lodge-mt',
@@ -698,14 +738,18 @@ export function rentalJsonLd() {
         '@type': 'Offer',
         url: `${SITE_URL}/equipment/#${item.slug}`,
         availability: 'https://schema.org/InStock',
-        priceCurrency: 'USD',
-        price: item.dailyRate,
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: item.dailyRate,
-          priceCurrency: 'USD',
-          unitText: 'DAY',
-        },
+        ...(item.dailyRate == null
+          ? {}
+          : {
+              priceCurrency: 'USD',
+              price: item.dailyRate,
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                price: item.dailyRate,
+                priceCurrency: 'USD',
+                unitText: 'DAY',
+              },
+            }),
         itemOffered: {
           '@type': 'Product',
           name: item.name,

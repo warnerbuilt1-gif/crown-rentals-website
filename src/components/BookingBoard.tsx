@@ -82,7 +82,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
       `Window: ${windowSlot}`,
       email ? `Email: ${email}` : '',
       `Est. due: ${quote.lines.find((line) => line.label === 'Est. due')?.value ?? ''}`,
-      `Deposit: ${formatUsd(quote.deposit)}`,
+      `Deposit: ${quote.lines.find((line) => line.label === 'Deposit hold')?.value ?? ''}`,
     ]
       .filter(Boolean)
       .join(' · '),
@@ -124,7 +124,11 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
                   onChange={() => toggle(item.slug)}
                 />
                 <strong>{item.name}</strong>
-                <span>{formatUsd(item.dailyRate)} / day · {formatUsd(item.dailyRate * SITE_WEEKLY_DAYS)} / week</span>
+                <span>
+                  {item.dailyRate == null
+                    ? 'Call for rate'
+                    : `${formatUsd(item.dailyRate)} / day · ${formatUsd(item.dailyRate * SITE_WEEKLY_DAYS)} / week`}
+                </span>
               </label>
             ))}
           </div>
@@ -272,7 +276,13 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
       {!compact ? (
       <aside className="quote-dock" aria-label="Quote summary">
         <p>
-          <strong>{selected.length ? formatUsd(quote.due, true) : 'Pick iron'}</strong>
+          <strong>
+            {selected.length
+              ? quote.lines.find((line) => line.label === 'Est. due')?.value === 'Call to confirm'
+                ? 'Call to confirm'
+                : formatUsd(quote.due, true)
+              : 'Pick iron'}
+          </strong>
           <span>
             {selected.length
               ? `${selected[0].name}${selected.length > 1 ? ` +${selected.length - 1}` : ''} · ${quote.days} day${quote.days === 1 ? '' : 's'}`
