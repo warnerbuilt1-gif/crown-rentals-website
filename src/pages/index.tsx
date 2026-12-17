@@ -10,8 +10,8 @@ import TrustPanel from '../components/TrustPanel'
 import Reveal from '../components/Reveal'
 import JobSelector from '../components/JobSelector'
 import CategoryStrip from '../components/CategoryStrip'
-import PhoneLink, { CallForPrice, TextPhotoLink } from '../components/PhoneLink'
-import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_CONSTRUCTION_URL, SITE_DELIVERY_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, machineInCategory } from '../config/site'
+import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
+import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_CONSTRUCTION_URL, SITE_DELIVERY_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
 
 export default function Home() {
   return (
@@ -109,7 +109,7 @@ export default function Home() {
                       <div className="attach-chip" key={item.name}>
                         <strong>{item.name}</strong>
                         <span>{item.use}</span>
-                        <CallForPrice />
+                        <span className="attach-rate">{attachmentRateLabel(item.dailyRate)}</span>
                       </div>
                     ))}
                   </div>

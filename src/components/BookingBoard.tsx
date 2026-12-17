@@ -6,10 +6,10 @@ import {
   FLEET,
   JOB_GUIDES,
   SITE_DELIVERY_LINE,
-  SITE_PHONE_TEL_URI,
   SITE_OWNER,
   SITE_PICKUP_WINDOWS,
   SITE_WEEKLY_DAYS,
+  attachmentRateLabel,
   formatUsd,
 } from '../config/site'
 import { buildQuote, rangeHasHold, rentalDays, todayISO } from '../lib/booking'
@@ -139,13 +139,13 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
             />
             <datalist id={`${fieldId}-attachments`}>
               {ATTACHMENTS.map((item) => (
-                <option key={item.name} value={item.name} />
+                <option key={item.name} value={item.name}>
+                  {attachmentRateLabel(item.dailyRate)}
+                </option>
               ))}
             </datalist>
           </label>
-          <p className="contact-note">
-            <a href={SITE_PHONE_TEL_URI} className="footer-link">Call for price</a>
-          </p>
+          <p className="contact-note">Standard bucket is included. Other attachments bill by the day. A week is {SITE_WEEKLY_DAYS} days.</p>
         </section>
 
         <section className="booking-panel">
@@ -195,7 +195,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
               </li>
             ))}
           </ul>
-          <p className="contact-note">A week on the calendar bills as 6 days. Deposit is a hold, not extra rent. Neal confirms the number before a card is run.</p>
+          <p className="contact-note">A week on the calendar bills as {SITE_WEEKLY_DAYS} days. Deposit is a hold, not extra rent. Neal confirms the number before a card is run.</p>
         </div>
         <div className="stripe-step">
           <p className="kicker">Stripe deposit</p>

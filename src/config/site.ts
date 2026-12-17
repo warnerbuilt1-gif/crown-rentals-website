@@ -23,7 +23,7 @@ export const SITE_HOURS_SHORT = 'Mon–Sat 7–5:30'
 export const SITE_DELIVERY_FEE = 95
 export const SITE_DELIVERY_LINE =
   'Delivery $95 within Anaconda to Philipsburg. Yard pickup free. Farther out, call for a quote.'
-export const SITE_WEEKLY_DAYS = 6
+export const SITE_WEEKLY_DAYS = 7
 export const SITE_PICKUP_WINDOWS = ['Morning 7:00–11:00', 'Afternoon 12:00–5:30'] as const
 export const SITE_SERVICE_AREA = 'Anaconda · Butte · Deer Lodge · Philipsburg · and nearby Southwest Montana'
 export const SITE_WHATSAPP_URI = 'https://wa.me/14065954472'
@@ -423,18 +423,18 @@ export function machineRentalLabel(slug: string) {
 }
 
 export const ATTACHMENTS = [
-  { name: 'Standard bucket', use: 'Dirt, gravel, and general loading' },
-  { name: '4-in-1 bucket', use: 'Doze, clamp, and dump without swapping' },
-  { name: 'Pallet forks', use: 'Lumber, pallets, and material staging' },
-  { name: 'Grapple', use: 'Brush, debris, and awkward loads' },
-  { name: 'Auger', use: 'Post holes and footings' },
-  { name: 'Trencher', use: 'Utility and irrigation lines' },
-  { name: 'Hydraulic breaker', use: 'Concrete, rock, and demo' },
-  { name: 'Brush cutter', use: 'Overgrown lots and fence lines' },
-  { name: 'Landscape rake', use: 'Rock pick and finish grade' },
-  { name: 'Sweeper', use: 'Jobsite cleanup and driveways' },
-  { name: 'Snow pusher', use: 'Lots, alleys, and winter work' },
-  { name: 'Ripper', use: 'Hard ground and frost' },
+  { name: 'Standard bucket', use: 'Dirt, gravel, and general loading', dailyRate: null },
+  { name: '4-in-1 bucket', use: 'Doze, clamp, and dump without swapping', dailyRate: 55 },
+  { name: 'Pallet forks', use: 'Lumber, pallets, and material staging', dailyRate: 45 },
+  { name: 'Grapple', use: 'Brush, debris, and awkward loads', dailyRate: 85 },
+  { name: 'Auger', use: 'Post holes and footings', dailyRate: 125 },
+  { name: 'Trencher', use: 'Utility and irrigation lines', dailyRate: 145 },
+  { name: 'Hydraulic breaker', use: 'Concrete, rock, and demo', dailyRate: 165 },
+  { name: 'Brush cutter', use: 'Overgrown lots and fence lines', dailyRate: 195 },
+  { name: 'Landscape rake', use: 'Rock pick and finish grade', dailyRate: 145 },
+  { name: 'Sweeper', use: 'Jobsite cleanup and driveways', dailyRate: 165 },
+  { name: 'Snow pusher', use: 'Lots, alleys, and winter work', dailyRate: 85 },
+  { name: 'Ripper', use: 'Hard ground and frost', dailyRate: 65 },
 ] as const
 
 export const HOME_FAQS = [
@@ -466,7 +466,7 @@ export const HOME_FAQS = [
   {
     question: 'What does a day rate include?',
     answer:
-      `The price on each card is the rental rate. There is no sales tax. A week bills as 6 days. The deposit is a separate card hold. ${SITE_DELIVERY_LINE} Attachments are reserved with the skid steer.`,
+      `The price on each card is the rental rate. There is no sales tax. A week bills as ${SITE_WEEKLY_DAYS} days. The deposit is a separate card hold. ${SITE_DELIVERY_LINE} Attachments are reserved with the skid steer. The standard bucket is included. Other attachments have their own day rate.`,
   },
   {
     question: 'Do you rent concrete finishing tools?',
@@ -612,6 +612,11 @@ export function formatUsd(amount: number, cents = false) {
     minimumFractionDigits: cents ? 2 : 0,
     maximumFractionDigits: cents ? 2 : 0,
   }).format(amount)
+}
+
+export function attachmentRateLabel(dailyRate: number | null) {
+  if (dailyRate == null) return 'Included with skid steer'
+  return `${formatUsd(dailyRate)} / day · ${formatUsd(dailyRate * SITE_WEEKLY_DAYS)} / week`
 }
 
 export const SITE_GEO = { latitude: 46.137846, longitude: -112.988212 }

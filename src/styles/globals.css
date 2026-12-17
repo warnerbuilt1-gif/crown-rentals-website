@@ -755,6 +755,12 @@ img {
   color: var(--muted);
 }
 
+.attach-chip .attach-rate {
+  margin-top: 0.35rem;
+  color: var(--copper-light);
+  font-weight: 600;
+}
+
 @media (min-width: 960px) {
   .attach-panel {
     grid-template-columns: 1.1fr 0.9fr;

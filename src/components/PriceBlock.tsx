@@ -18,7 +18,7 @@ export default function PriceBlock({ dailyRate, deposit, compact = false }: Pric
       <ul className="price-lines">
         <li>
           <span>Week</span>
-          <strong>{formatUsd(week)} · 6 days</strong>
+          <strong>{formatUsd(week)} · {SITE_WEEKLY_DAYS} days</strong>
         </li>
         <li>
           <span>Deposit hold</span>

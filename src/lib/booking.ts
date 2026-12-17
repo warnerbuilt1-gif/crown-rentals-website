@@ -95,7 +95,7 @@ export function buildQuote(items: FleetItem[], days: number, delivery: boolean):
   const lines = [
     { label: 'Equipment', value: names },
     { label: 'Days', value: String(days) },
-    weeks > 0 ? { label: 'Week billing', value: `${weeks} × 6-day week` } : null,
+    weeks > 0 ? { label: 'Week billing', value: `${weeks} × ${SITE_WEEKLY_DAYS}-day week` } : null,
     { label: 'Rental', value: formatUsd(rental) },
     { label: 'Delivery', value: SITE_DELIVERY_LINE },
     { label: 'Deposit hold', value: formatUsd(deposit) },
