@@ -81,15 +81,40 @@ export type QuoteResult = {
   lines: { label: string; value: string }[]
 }
 
+function bestRateCombination(days: number, daily: number, weekly: number, fourWeek: number) {
+  let best = Number.POSITIVE_INFINITY
+  const maxMonths = Math.ceil(days / 28)
+  for (let months = 0; months <= maxMonths; months += 1) {
+    const afterMonths = days - months * 28
+    const maxWeeks = afterMonths > 0 ? Math.ceil(afterMonths / 7) : 0
+    for (let weeks = 0; weeks <= maxWeeks; weeks += 1) {
+      const leftover = afterMonths - weeks * 7
+      const cost =
+        leftover > 0 ? months * fourWeek + weeks * weekly + leftover * daily : months * fourWeek + weeks * weekly
+      if (cost < best) best = cost
+    }
+  }
+  return best
+}
+
+function itemRental(item: FleetItem, days: number, weeks: number, rest: number) {
+  if (item.dailyRate == null) return 0
+  if (
+    'weeklyRate' in item &&
+    'fourWeekRate' in item &&
+    item.weeklyRate != null &&
+    item.fourWeekRate != null
+  ) {
+    return bestRateCombination(days, item.dailyRate, item.weeklyRate, item.fourWeekRate)
+  }
+  return weeks * item.dailyRate * SITE_WEEKLY_DAYS + rest * item.dailyRate
+}
+
 export function buildQuote(items: FleetItem[], days: number, delivery: boolean): QuoteResult {
   const weeks = Math.floor(days / 7)
   const rest = days % 7
   const callItems = items.filter((item) => item.dailyRate == null)
-  const rental = items.reduce((sum, item) => {
-    if (item.dailyRate == null) return sum
-    const weekly = item.dailyRate * SITE_WEEKLY_DAYS
-    return sum + weeks * weekly + rest * item.dailyRate
-  }, 0)
+  const rental = items.reduce((sum, item) => sum + itemRental(item, days, weeks, rest), 0)
   const deposit = items.reduce((sum, item) => sum + (item.deposit ?? 0), 0)
   const depositKnown = items.every((item) => item.deposit != null)
   const deliveryFee = delivery ? SITE_DELIVERY_FEE : 0

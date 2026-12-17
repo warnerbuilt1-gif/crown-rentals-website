@@ -107,7 +107,13 @@ export default function EquipmentBrowse({ headingId, category }: { headingId?: s
                 <div className="equip-card-copy">
                   <p className="kicker">{item.kicker}</p>
                   <h3>{item.name}</h3>
-                  <PriceBlock dailyRate={item.dailyRate} deposit={item.deposit} compact />
+                  <PriceBlock
+                    dailyRate={item.dailyRate}
+                    deposit={item.deposit}
+                    weeklyRate={'weeklyRate' in item ? item.weeklyRate : undefined}
+                    fourWeekRate={'fourWeekRate' in item ? item.fourWeekRate : undefined}
+                    compact
+                  />
                   <SpecList specs={item.specs} limit={4} />
                   {item.specs.length > 4 ? (
                     <Link className="spec-more" href={`/equipment/#${item.slug}`}>

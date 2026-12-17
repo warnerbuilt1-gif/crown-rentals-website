@@ -132,7 +132,9 @@ export const FLEET = [
     groups: ['earthmoving'],
     featured: false,
     status: 'Available now',
-    dailyRate: null,
+    dailyRate: 500,
+    weeklyRate: 1500,
+    fourWeekRate: 4000,
     deposit: null,
     summary: 'Caterpillar 305.5E · 44.1 hp · 11,958 lb · 12 ft 8 in dig depth',
     details:

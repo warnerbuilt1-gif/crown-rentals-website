@@ -40,7 +40,12 @@ export default function EquipmentDetails({ category, slug }: { category?: string
             <h2>
               <Link href={`/equipment/${machine.groups[0]}/${machine.slug}/`}>{machine.name}</Link>
             </h2>
-            <PriceBlock dailyRate={machine.dailyRate} deposit={machine.deposit} />
+            <PriceBlock
+              dailyRate={machine.dailyRate}
+              deposit={machine.deposit}
+              weeklyRate={'weeklyRate' in machine ? machine.weeklyRate : undefined}
+              fourWeekRate={'fourWeekRate' in machine ? machine.fourWeekRate : undefined}
+            />
             <div className="hero-actions equip-detail-actions">
               <Link href={`/book/?item=${machine.slug}`} className="btn-primary">
                 Book Now

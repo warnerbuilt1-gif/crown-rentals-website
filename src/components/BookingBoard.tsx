@@ -127,7 +127,9 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
                 <span>
                   {item.dailyRate == null
                     ? 'Call for rate'
-                    : `${formatUsd(item.dailyRate)} / day · ${formatUsd(item.dailyRate * SITE_WEEKLY_DAYS)} / week`}
+                    : 'weeklyRate' in item && item.weeklyRate != null
+                      ? `${formatUsd(item.dailyRate)} / day · ${formatUsd(item.weeklyRate)} / week`
+                      : `${formatUsd(item.dailyRate)} / day · ${formatUsd(item.dailyRate * SITE_WEEKLY_DAYS)} / week`}
                 </span>
               </label>
             ))}

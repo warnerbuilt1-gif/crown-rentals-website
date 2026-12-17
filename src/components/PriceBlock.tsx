@@ -3,10 +3,12 @@ import { SITE_DELIVERY_LINE, SITE_WEEKLY_DAYS, formatUsd } from '../config/site'
 type PriceBlockProps = {
   dailyRate: number | null
   deposit: number | null
+  weeklyRate?: number | null
+  fourWeekRate?: number | null
   compact?: boolean
 }
 
-export default function PriceBlock({ dailyRate, deposit, compact = false }: PriceBlockProps) {
+export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRate, compact = false }: PriceBlockProps) {
   if (dailyRate == null) {
     return (
       <div className={`price-block${compact ? ' is-compact' : ''}`}>
@@ -29,7 +31,7 @@ export default function PriceBlock({ dailyRate, deposit, compact = false }: Pric
     )
   }
 
-  const week = dailyRate * SITE_WEEKLY_DAYS
+  const week = weeklyRate ?? dailyRate * SITE_WEEKLY_DAYS
 
   return (
     <div className={`price-block${compact ? ' is-compact' : ''}`}>
@@ -42,6 +44,12 @@ export default function PriceBlock({ dailyRate, deposit, compact = false }: Pric
           <span>Week</span>
           <strong>{formatUsd(week)} · {SITE_WEEKLY_DAYS} days</strong>
         </li>
+        {fourWeekRate != null ? (
+          <li>
+            <span>4 weeks</span>
+            <strong>{formatUsd(fourWeekRate)}</strong>
+          </li>
+        ) : null}
         <li>
           <span>Deposit hold</span>
           <strong>{deposit == null ? 'Call' : formatUsd(deposit)}</strong>
