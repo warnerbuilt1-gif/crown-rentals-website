@@ -236,7 +236,7 @@ export default function Home() {
                   and can show you how to run the machine. Call or text Neal directly.
                 </p>
                 <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
-                <p>American Rental Association</p>
+                <p>Member of the American Rental Association (ARA).</p>
                 <div className="hero-actions">
                   <PhoneLink className="btn-secondary" />
                   <TextPhotoLink className="btn-secondary" />

@@ -73,7 +73,7 @@ export const RENTAL_POLICIES = [
   },
   {
     title: 'Deposit and ID',
-    copy: 'Valid ID, a card deposit, and proof of insurance at pickup. Deposit releases after the machine is walked back in.',
+    copy: 'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Homeowners can add insurance for a small fee. Deposit releases after the machine is walked back in.',
   },
 ] as const
 
@@ -625,7 +625,7 @@ export const CONTRACT_TERMS = [
   'This request is not a lock until Neal confirms the window, rate, and deposit.',
   'A 2-hour hold starts when the request is sent. Cancel free up to 24 hours before start.',
   'Inside 24 hours, one day of the quoted rate may apply if the window cannot be refilled.',
-  'Valid ID, a card deposit, and proof of insurance are required at pickup.',
+  'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Homeowners can add insurance for a small fee.',
   SITE_DELIVERY_LINE,
 ] as const
 
