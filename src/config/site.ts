@@ -2,7 +2,7 @@ export const SITE_NAME = 'Crown Rentals'
 export const SITE_LEGAL_NAME = 'Crown Rentals LLC'
 export const SITE_OWNER = 'Neal Warner'
 export const SITE_SLOGAN = 'Crown the job.'
-export const SITE_CREDENTIAL = 'Licensed and insured'
+export const SITE_CREDENTIAL = 'Insured. Certificate available on request.'
 export const SITE_TAGLINE = 'Premium iron. Local yard.'
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://crownrentalsmt.com'
 export const SITE_GOOGLE_URL = 'https://share.google/TPgiNGOPZHdlWNZw6'
@@ -22,7 +22,7 @@ export const SITE_HOURS = 'Mon–Sat 7:00 a.m.–5:30 p.m. · Sunday by appointm
 export const SITE_HOURS_SHORT = 'Mon–Sat 7–5:30'
 export const SITE_DELIVERY_FEE = 95
 export const SITE_DELIVERY_LINE =
-  'Delivery $95 within Anaconda to Philipsburg. Yard pickup free. Farther out, call for a quote.'
+  'Delivery $95 within Anaconda, Butte, and Philipsburg.'
 export const SITE_WEEKLY_DAYS = 7
 export const SITE_PICKUP_WINDOWS = ['Morning 7:00–11:00', 'Afternoon 12:00–5:30'] as const
 export const SITE_SERVICE_AREA = 'Anaconda · Butte · Deer Lodge · Philipsburg · and nearby Southwest Montana'

@@ -228,9 +228,6 @@ export default function Home() {
         <section className="section section-dark" aria-labelledby="neal-heading">
           <div className="section-shell">
             <div className="attach-panel">
-              <div className="attach-photo photo-spot">
-                <p>[PLACEHOLDER: photo of Neal with a machine]</p>
-              </div>
               <div className="section-head">
                 <p className="kicker">Owner</p>
                 <h2 id="neal-heading" className="section-title">Meet Neal, Owner and Operator</h2>
@@ -238,8 +235,8 @@ export default function Home() {
                   Neal runs Crown Rentals and has years of experience running Cat heavy equipment. He delivers, sets up,
                   and can show you how to run the machine. Call or text Neal directly.
                 </p>
-                <p>[PLACEHOLDER: years running Cat]</p>
-                <p>[PLACEHOLDER: certifications/qualifications]</p>
+                <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
+                <p>American Rental Association</p>
                 <div className="hero-actions">
                   <PhoneLink className="btn-secondary" />
                   <TextPhotoLink className="btn-secondary" />
