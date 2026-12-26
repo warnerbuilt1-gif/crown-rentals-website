@@ -11,7 +11,7 @@ import Reveal from '../components/Reveal'
 import JobSelector from '../components/JobSelector'
 import CategoryStrip from '../components/CategoryStrip'
 import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
-import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_CONSTRUCTION_URL, SITE_DELIVERY_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
+import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
 
 export default function Home() {
   return (
@@ -243,22 +243,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="section" aria-labelledby="crew-heading">
-          <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">Need the crew</p>
-                <h2 id="crew-heading" className="section-title">Want it built, not rented?</h2>
-                <p className="section-intro">
-                  Crown Construction of Montana is {SITE_OWNER}&apos;s crew at the same Garfield Street yard. Foundations,
-                  slabs, waterproofing, and site work across the same towns. Same phone.
-                </p>
-                <a href={SITE_CONSTRUCTION_URL} className="btn-primary">Get a construction estimate</a>
-              </div>
-            </Reveal>
           </div>
         </section>
 

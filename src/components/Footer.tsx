@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import PhoneLink, { PhoneNumber } from './PhoneLink'
-import { SERVICE_AREAS, SITE_ADDRESS, SITE_CITY, SITE_CONSTRUCTION_URL, SITE_CREDENTIAL, SITE_DELIVERY_LINE, SITE_EMAIL, SITE_GOOGLE_URL, SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, SITE_SLOGAN, SITE_SMS_URI } from '../config/site'
+import { SERVICE_AREAS, SITE_ADDRESS, SITE_CITY, SITE_CREDENTIAL, SITE_DELIVERY_LINE, SITE_EMAIL, SITE_GOOGLE_URL, SITE_HOURS, SITE_LEGAL_NAME, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, SITE_SLOGAN, SITE_SMS_URI } from '../config/site'
 
 export default function Footer() {
   return (
@@ -41,7 +41,6 @@ export default function Footer() {
           <Link href="/about">About</Link>
           <Link href="/faq">FAQ</Link>
           <Link href="/contact">Reserve</Link>
-          <a href={SITE_CONSTRUCTION_URL}>Crown Construction</a>
         </nav>
         <div>
           <p>

@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 import ReserveButton from '../components/ReserveButton'
 import ServiceMap from '../components/ServiceMap'
 import Reveal from '../components/Reveal'
-import { SITE_ADDRESS, SITE_CITY, SITE_CONSTRUCTION_URL, SITE_HOURS, SITE_NAME, SITE_OWNER, SITE_REGION, SITE_TAGLINE } from '../config/site'
+import { SITE_ADDRESS, SITE_CITY, SITE_HOURS, SITE_NAME, SITE_OWNER, SITE_REGION, SITE_TAGLINE } from '../config/site'
 
 export default function About() {
   return (
@@ -39,9 +39,7 @@ export default function About() {
                 boards, finishing kit, and a saw.
               </p>
               <p>
-                Hours are {SITE_HOURS}. If you want the crew to do the work instead of renting the iron, that is{' '}
-                <a href={SITE_CONSTRUCTION_URL}>Crown Construction of Montana</a>, also run by {SITE_OWNER}, at the same
-                Garfield Street yard in {SITE_CITY}.
+                Hours are {SITE_HOURS}.
               </p>
             </div>
           </Reveal>

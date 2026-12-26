@@ -2,7 +2,7 @@ export const SITE_NAME = 'Crown Rentals'
 export const SITE_LEGAL_NAME = 'Crown Rentals LLC'
 export const SITE_OWNER = 'Neal Warner'
 export const SITE_SLOGAN = 'Crown the job.'
-export const SITE_CREDENTIAL = 'Insured. Certificate available on request.'
+export const SITE_CREDENTIAL = 'Licensed and insured.'
 export const SITE_TAGLINE = 'Premium iron. Local yard.'
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://crownrentalsmt.com'
 export const SITE_GOOGLE_URL = 'https://share.google/TPgiNGOPZHdlWNZw6'
@@ -487,12 +487,12 @@ export const HOME_FAQS = [
   {
     question: 'How do I reserve a machine?',
     answer:
-      'Open Book, tap the job, pick dates on the calendar, and send guest checkout. Or call or text. Neal confirms the window, then sends a Stripe link for the deposit. Same-day is often possible when the unit is on the lot.',
+      'Open Book, tap the job, pick dates on the calendar, and send guest checkout. Or call or text. Neal confirms the window, then sends a Stripe link for the deposit. Call early for same-day rental.',
   },
   {
     question: 'What do I need to rent?',
     answer:
-      'We will walk you through ID, deposit, and insurance when you call. No surprises — you will know what is required before you drive over.',
+      'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Homeowners can add insurance for a small fee.',
   },
   {
     question: 'Can I cancel after I request a machine?',
@@ -668,7 +668,7 @@ export const SERVICE_AREAS = [
     slug: 'anaconda-mt',
     path: '/equipment-rental-anaconda-mt/',
     city: 'Anaconda',
-    lead: `The yard is at 2121 Garfield St in Anaconda. Same-day is often possible when the machine is on the lot. ${SITE_DELIVERY_LINE}`,
+    lead: `The yard is at 2121 Garfield St in Anaconda. Call early for same-day rental. ${SITE_DELIVERY_LINE}`,
   },
   {
     slug: 'butte-mt',
