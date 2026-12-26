@@ -110,8 +110,16 @@ export function buildQuote(items: FleetItem[], days: number, delivery: boolean):
   const pendingItems = items.filter((item) => item.dailyRate == null)
   const rental = items.reduce((sum, item) => sum + itemRental(item, days), 0)
   const deposit = items.reduce((sum, item) => sum + (item.deposit ?? 0), 0)
-  const pendingDepositItems = items.filter((item) => item.deposit == null && item.dailyRate == null)
-  const callDepositItems = items.filter((item) => item.deposit == null && item.dailyRate != null)
+  const pendingDepositItems = items.filter((item) => {
+    const deposit: number | null = item.deposit
+    const dailyRate: number | null = item.dailyRate
+    return deposit == null && dailyRate == null
+  })
+  const callDepositItems = items.filter((item) => {
+    const deposit: number | null = item.deposit
+    const dailyRate: number | null = item.dailyRate
+    return deposit == null && dailyRate != null
+  })
   const deliveryFee = delivery ? SITE_DELIVERY_FEE : 0
   const due = rental + deliveryFee
   const names = items.map((item) => item.name).join(', ') || 'Choose equipment'

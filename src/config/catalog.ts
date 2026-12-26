@@ -12,6 +12,8 @@ export const CTA_PHOTO = 'Text a photo'
 
 export const HAULING_POLICY =
   'Tow vehicle must be at least 3/4-ton (2500/250/2500HD). Nothing below 3/4-ton. For heavy machines: 14,000 lb GVWR trailer minimum, 2-5/16 in. ball or pintle hitch (match trailer coupler), and working electric brake controller with 7-way plug required.'
+export const SNAKE_RIVER_HAULING_POLICY =
+  'A half-ton truck is good for this lighter-duty trailer. This trailer cannot haul heavy equipment.'
 export const FUEL_POLICY =
   'Machines go out full of fuel and must return full. Otherwise, the renter is charged the fuel difference and additional fees may apply.'
 export const CLEANING_POLICY =

@@ -94,7 +94,7 @@ export default function EquipmentDetails({ category, slug, hideDelivery = false 
               </p>
             ) : null}
             <SpecList specs={uniqueMachineSpecs(machine.slug, machine.specs)} />
-            <MachinePolicies />
+            <MachinePolicies slug={machine.slug} />
           </div>
         </article>
       ))}

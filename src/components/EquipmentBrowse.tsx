@@ -132,7 +132,7 @@ export default function EquipmentBrowse({
                   {compact ? null : (
                     <>
                       <SpecList specs={item.specs} limit={4} />
-                      <MachinePolicies compact />
+                      <MachinePolicies compact slug={item.slug} />
                       {item.specs.length > 4 ? (
                         <Link className="spec-more" href={`/equipment/#${item.slug}`}>
                           Full specifications
