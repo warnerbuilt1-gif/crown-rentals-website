@@ -34,7 +34,7 @@ export default function About() {
                 the attachments the job actually needs, and bring it back when the work is done.
               </p>
               <p>
-                The fleet is tight on purpose. Skid steer with a deep attachment list. A Cat 305.5E mini excavator. A 35-foot Z-boom for reach.
+                The fleet is tight on purpose. Skid steer with a deep attachment list. A Cat 305.5E mini excavator. A Genie Z-34/22 boom lift for reach.
                 Compaction for the cut and the pad. Concrete tools for the pour — power trowel, Texas fresno with a bull float, knee
                 boards, finishing kit, and a saw.
               </p>
@@ -54,6 +54,8 @@ export default function About() {
                 The skid steer is the core. If the day is brush, holes, demo, or snow, we kit the attachments before
                 you roll. The mini excavator, Z-boom, compaction, and concrete tools rent on their own.
               </p>
+              <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
+              <p>Member of the American Rental Association (ARA).</p>
               <ReserveButton>Talk to the yard</ReserveButton>
             </div>
           </Reveal>

@@ -6,9 +6,10 @@ type PriceBlockProps = {
   weeklyRate?: number | null
   fourWeekRate?: number | null
   compact?: boolean
+  hideDelivery?: boolean
 }
 
-export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRate, compact = false }: PriceBlockProps) {
+export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRate, compact = false, hideDelivery = false }: PriceBlockProps) {
   if (dailyRate == null) {
     return (
       <div className={`price-block${compact ? ' is-compact' : ''}`}>
@@ -20,7 +21,7 @@ export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRat
             <span>Deposit hold</span>
             <strong>{deposit == null ? 'Call' : formatUsd(deposit)}</strong>
           </li>
-          {compact ? null : <li className="price-line-rule">{SITE_DELIVERY_LINE}</li>}
+          {compact || hideDelivery ? null : <li className="price-line-rule">{SITE_DELIVERY_LINE}</li>}
         </ul>
         <p className="price-note">
           {compact
@@ -54,7 +55,7 @@ export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRat
           <span>Deposit hold</span>
           <strong>{deposit == null ? 'Call' : formatUsd(deposit)}</strong>
         </li>
-        {compact ? null : (
+        {compact || hideDelivery ? null : (
           <li className="price-line-rule">{SITE_DELIVERY_LINE}</li>
         )}
       </ul>

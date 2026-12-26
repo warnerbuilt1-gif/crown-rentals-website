@@ -3,7 +3,8 @@ export const SITE_LEGAL_NAME = 'Crown Rentals LLC'
 export const SITE_OWNER = 'Neal Warner'
 export const SITE_SLOGAN = 'Crown the job.'
 export const SITE_CREDENTIAL = 'Licensed and insured.'
-export const SITE_TAGLINE = 'Premium iron. Local yard.'
+export const SITE_TAGLINE =
+  "Skid steer, mini excavator, boom lift, compaction, and concrete tools right out of Anaconda. Pick it up free or we'll deliver."
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://crownrentalsmt.com'
 export const SITE_GOOGLE_URL = 'https://share.google/TPgiNGOPZHdlWNZw6'
 export const SITE_CONSTRUCTION_URL = 'https://crownconstructionmt.com'
@@ -23,6 +24,8 @@ export const SITE_HOURS_SHORT = 'Mon–Sat 7–5:30'
 export const SITE_DELIVERY_FEE = 95
 export const SITE_DELIVERY_LINE =
   'Delivery $95 within Anaconda, Butte, and Philipsburg.'
+export const SITE_DELIVERY_PAGE_LINE =
+  'Delivery $95 within Anaconda, Butte, and Philipsburg. Yard pickup free. Farther out, call for a quote.'
 export const SITE_WEEKLY_DAYS = 7
 export const SITE_PICKUP_WINDOWS = ['Morning 7:00–11:00', 'Afternoon 12:00–5:30'] as const
 export const SITE_SERVICE_AREA = 'Anaconda · Butte · Deer Lodge · Philipsburg · and nearby Southwest Montana'
@@ -116,7 +119,7 @@ export const FLEET = [
       { label: 'Power', value: '74.3 hp · Cat C3.3B DIT turbo' },
       { label: 'Rated capacity', value: '2,200 lb · 4,400 lb tip' },
       { label: 'Hydraulics', value: '20 gpm at 3,335 psi' },
-      { label: 'Towing', value: `Not a tow vehicle. Haul it on a trailer. ${SITE_DELIVERY_LINE}` },
+      { label: 'Towing', value: 'Not a tow vehicle. Haul it on a trailer.' },
     ],
     image: '/skid-steer-cat.jpg',
     gallery: ['/skid-steer-cat.jpg'],
@@ -144,7 +147,7 @@ export const FLEET = [
       { label: 'Weight', value: '11,958 lb operating' },
       { label: 'Power', value: '44.1 hp' },
       { label: 'Dig depth', value: '12 ft 8 in' },
-      { label: 'Towing', value: `Trailer it. ${SITE_DELIVERY_LINE}` },
+      { label: 'Towing', value: 'Trailer it.' },
     ],
     image: '/cat-3055e.jpg',
     gallery: ['/cat-3055e.jpg'],
@@ -169,7 +172,7 @@ export const FLEET = [
       { label: 'Dimensions', value: '40 ft 6 in working height · 22 ft 3 in reach' },
       { label: 'Platform', value: '34 ft 6 in height · 500 lb capacity' },
       { label: 'Power', value: '48V DC' },
-      { label: 'Towing', value: `Trailer it. ${SITE_DELIVERY_LINE}` },
+      { label: 'Towing', value: 'Trailer it.' },
     ],
     image: '/z-boom-genie.jpg',
     gallery: ['/z-boom-genie.jpg'],
@@ -384,7 +387,6 @@ const MACHINE_FACTS: Record<
   'z-boom': {
     rentalLabel: 'Boom Lift',
     lift: '500 lb capacity',
-    fuel: '48V DC',
     goodFor: ['Overhead work', 'Siding', 'Painting'],
   },
   'trench-roller': {
@@ -477,7 +479,7 @@ export const HOME_FAQS = [
   {
     question: 'What can I rent right now?',
     answer:
-      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a 35-foot Z-boom, an MQ RAMMAX trench roller, a Third Coast plate, and concrete tools — Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call Neal to confirm what is on the lot for your dates.',
+      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, and concrete tools — Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call Neal to confirm what is on the lot for your dates.',
   },
   {
     question: 'Do attachments come with the skid steer?',
@@ -668,25 +670,25 @@ export const SERVICE_AREAS = [
     slug: 'anaconda-mt',
     path: '/equipment-rental-anaconda-mt/',
     city: 'Anaconda',
-    lead: `The yard is at 2121 Garfield St in Anaconda. Call early for same-day rental. ${SITE_DELIVERY_LINE}`,
+    lead: `The yard is at 2121 Garfield St in Anaconda. Call early for same-day rental. ${SITE_DELIVERY_LINE} Pick up free right here in Anaconda or get $95 local jobsite delivery.`,
   },
   {
     slug: 'butte-mt',
     path: '/equipment-rental-butte-mt/',
     city: 'Butte',
-    lead: `Crown Rentals delivers from the Anaconda yard to Butte. Skid steer, mini excavator, boom, trench roller, plate, and concrete tools. ${SITE_DELIVERY_LINE}`,
+    lead: `Crown Rentals delivers from the Anaconda yard to Butte. Skid steer, mini excavator, boom, trench roller, plate, and concrete tools. ${SITE_DELIVERY_LINE} Butte is in our $95 delivery zone, with direct runs over from our Anaconda yard.`,
   },
   {
     slug: 'deer-lodge-mt',
     path: '/equipment-rental-deer-lodge-mt/',
     city: 'Deer Lodge',
-    lead: `Deer Lodge jobs are served from Anaconda. ${SITE_DELIVERY_LINE}`,
+    lead: `Deer Lodge jobs are served from Anaconda. ${SITE_DELIVERY_LINE} Serving Deer Lodge jobs up the valley—pick up free in Anaconda or call for a delivery quote.`,
   },
   {
     slug: 'philipsburg-mt',
     path: '/equipment-rental-philipsburg-mt/',
     city: 'Philipsburg',
-    lead: `Philipsburg and the surrounding valley are on the delivery route. Reserve the iron, then Neal confirms the window. ${SITE_DELIVERY_LINE}`,
+    lead: `Philipsburg and the surrounding valley are on the delivery route. Reserve the iron, then Neal confirms the window. ${SITE_DELIVERY_LINE} Philipsburg is in our $95 delivery zone, covering jobs along the Pintler corridor and Flint Creek Valley.`,
   },
 ] as const
 

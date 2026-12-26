@@ -34,7 +34,7 @@ export default function AreaPage({ area }: { area: Area }) {
         </section>
         <section className="section">
           <div className="section-shell">
-            <h2>What you can rent for a {area.city} job</h2>
+            <h2>What you can rent for {area.city === 'Anaconda' ? 'an' : 'a'} {area.city} job</h2>
             <div className="category-strip">
               {categories.map((item) => (
                 <Link key={item.id} href={`/equipment/${item.id}/`} className="category-card">

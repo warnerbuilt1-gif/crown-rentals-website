@@ -16,7 +16,7 @@ function MachineKicker({ kicker, slug }: { kicker: string; slug: string }) {
   return <p className="kicker">{label ? `${kicker} · ${label}` : kicker}</p>
 }
 
-export default function EquipmentDetails({ category, slug }: { category?: string; slug?: string }) {
+export default function EquipmentDetails({ category, slug, hideDelivery = false }: { category?: string; slug?: string; hideDelivery?: boolean }) {
   const router = useRouter()
   const [tag, setTag] = useState<CategoryId>(category ? (category as CategoryId) : 'all')
 
@@ -45,6 +45,7 @@ export default function EquipmentDetails({ category, slug }: { category?: string
               deposit={machine.deposit}
               weeklyRate={'weeklyRate' in machine ? machine.weeklyRate : undefined}
               fourWeekRate={'fourWeekRate' in machine ? machine.fourWeekRate : undefined}
+              hideDelivery={hideDelivery}
             />
             <div className="hero-actions equip-detail-actions">
               <Link href={`/book/?item=${machine.slug}`} className="btn-primary">

@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 import EquipmentBrowse from '../components/EquipmentBrowse'
 import EquipmentDetails from '../components/EquipmentDetails'
 import CategoryStrip from '../components/CategoryStrip'
-import { SITE_NAME } from '../config/site'
+import { SITE_DELIVERY_PAGE_LINE, SITE_NAME } from '../config/site'
 
 export default function Equipment() {
   return (
@@ -23,6 +23,7 @@ export default function Equipment() {
             Pick a category, then the machine. Day rate, week rate, and deposit are on every card. There is no sales tax. Neal confirms the window
             before a deposit is taken.
           </p>
+          <p>{SITE_DELIVERY_PAGE_LINE}</p>
           <CategoryStrip />
         </section>
 
@@ -30,7 +31,7 @@ export default function Equipment() {
           <EquipmentBrowse headingId="equipment-heading" />
         </div>
 
-        <EquipmentDetails />
+        <EquipmentDetails hideDelivery />
       </main>
       <Footer />
     </>

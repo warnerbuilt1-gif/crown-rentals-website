@@ -11,7 +11,7 @@ import Reveal from '../components/Reveal'
 import JobSelector from '../components/JobSelector'
 import CategoryStrip from '../components/CategoryStrip'
 import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
-import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
+import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
 
 export default function Home() {
   return (
@@ -74,6 +74,7 @@ export default function Home() {
                 <p className="section-intro">
                   Tap a category. The machines in that group are one more tap away, with the day rate and deposit on the card.
                 </p>
+                <p className="section-intro">{SITE_DELIVERY_PAGE_LINE}</p>
               </div>
             </Reveal>
             <CategoryStrip />
