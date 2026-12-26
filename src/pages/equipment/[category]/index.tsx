@@ -30,7 +30,7 @@ export default function CategoryPage({ category }: Props) {
           <p>{item.blurb} Rates are the rental price. There is no sales tax.</p>
         </section>
         <div className="equipment-tabs">
-          <EquipmentBrowse category={item.id} />
+          <EquipmentBrowse category={item.id} compact />
         </div>
         <EquipmentDetails category={item.id} hideDelivery />
         <section className="section">

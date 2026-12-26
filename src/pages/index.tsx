@@ -9,11 +9,10 @@ import ServiceMap from '../components/ServiceMap'
 import TrustPanel from '../components/TrustPanel'
 import Reveal from '../components/Reveal'
 import JobSelector from '../components/JobSelector'
-import CategoryStrip from '../components/CategoryStrip'
 import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
 import MissingItemBox from '../components/MissingItemBox'
 import TextPhotoHelper from '../components/TextPhotoHelper'
-import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
+import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, formatUsd, machineInCategory } from '../config/site'
 
 export default function Home() {
   return (
@@ -26,6 +25,38 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
+
+        <section className="home-fleet" aria-label="The fleet">
+          <div className="section-shell">
+            <div className="home-fleet-grid">
+              {FLEET.slice(0, 3).map((item) => (
+                <article className="home-fleet-card" key={item.slug}>
+                  <Link href={`/equipment/${item.groups[0]}/${item.slug}/`} className="home-fleet-media">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      width={640}
+                      height={400}
+                      sizes="(max-width: 800px) 100vw, 33vw"
+                    />
+                  </Link>
+                  <div className="home-fleet-copy">
+                    <h3>
+                      <Link href={`/equipment/${item.groups[0]}/${item.slug}/`}>{item.name}</Link>
+                    </h3>
+                    <p className="equip-price">
+                      <strong>{item.dailyRate == null ? 'Call for rate' : formatUsd(item.dailyRate)}</strong>
+                      {item.dailyRate == null ? null : <span> / day</span>}
+                    </p>
+                    <Link className="btn-primary" href={`/book/?item=${item.slug}`}>
+                      Reserve dates
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <div className="trust-bar" aria-label="Yard details">
           <div className="trust-item">
@@ -80,8 +111,7 @@ export default function Home() {
                 <p className="section-intro">{SITE_DELIVERY_PAGE_LINE}</p>
               </div>
             </Reveal>
-            <CategoryStrip />
-            <EquipmentBrowse headingId="fleet-heading" />
+            <EquipmentBrowse headingId="fleet-heading" compact />
           </div>
         </section>
 

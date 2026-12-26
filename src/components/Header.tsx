@@ -84,12 +84,6 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/book"
-            className={`nav-link nav-link-accent${router.pathname.startsWith('/contact') || router.pathname.startsWith('/book') ? ' is-active' : ''}`}
-          >
-            Reserve dates
-          </Link>
         </nav>
 
         <div className="header-tools">

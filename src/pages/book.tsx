@@ -14,7 +14,7 @@ export default function Book() {
       />
       <Header />
       <main id="main">
-        <section className="page-hero">
+        <section className="page-hero page-hero-book">
           <p className="kicker">Calendar</p>
           <h1>Reserve equipment in Anaconda, MT</h1>
           <p>

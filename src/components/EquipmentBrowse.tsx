@@ -19,7 +19,15 @@ function EquipmentStatus({ slug }: { slug: string }) {
   return <span className="badge badge-status">{label}</span>
 }
 
-export default function EquipmentBrowse({ headingId, category }: { headingId?: string; category?: string }) {
+export default function EquipmentBrowse({
+  headingId,
+  category,
+  compact = false,
+}: {
+  headingId?: string
+  category?: string
+  compact?: boolean
+}) {
   const router = useRouter()
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState<FilterId>(category ? (category as FilterId) : 'all')
@@ -91,7 +99,7 @@ export default function EquipmentBrowse({ headingId, category }: { headingId?: s
         <div className={`equip-grid is-${view}`} aria-labelledby={headingId}>
           {machines.map((item, index) => (
             <Reveal key={item.slug} delay={Math.min(index, 3) * 40}>
-              <article className="equip-card">
+              <article className={`equip-card${compact ? ' is-compact' : ''}`}>
                 <div className={`equip-card-media${item.fit === 'contain' ? ' is-contain' : ''}`}>
                   <div className="equip-skeleton-fill" aria-hidden="true" />
                   <Image
@@ -116,13 +124,17 @@ export default function EquipmentBrowse({ headingId, category }: { headingId?: s
                     fourWeekRate={'fourWeekRate' in item ? item.fourWeekRate : undefined}
                     compact
                   />
-                  <SpecList specs={item.specs} limit={4} />
-                  <MachinePolicies compact />
-                  {item.specs.length > 4 ? (
-                    <Link className="spec-more" href={`/equipment/#${item.slug}`}>
-                      Full specifications
-                    </Link>
-                  ) : null}
+                  {compact ? null : (
+                    <>
+                      <SpecList specs={item.specs} limit={4} />
+                      <MachinePolicies compact />
+                      {item.specs.length > 4 ? (
+                        <Link className="spec-more" href={`/equipment/#${item.slug}`}>
+                          Full specifications
+                        </Link>
+                      ) : null}
+                    </>
+                  )}
                   <div className="equip-card-actions">
                     <Link className="btn-primary" href={`/book/?item=${item.slug}`}>
                       {CTA_PRIMARY}

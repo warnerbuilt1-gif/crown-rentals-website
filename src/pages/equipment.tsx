@@ -3,7 +3,6 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import EquipmentBrowse from '../components/EquipmentBrowse'
 import EquipmentDetails from '../components/EquipmentDetails'
-import CategoryStrip from '../components/CategoryStrip'
 import MissingItemBox from '../components/MissingItemBox'
 import { SITE_DELIVERY_PAGE_LINE, SITE_NAME } from '../config/site'
 
@@ -25,11 +24,10 @@ export default function Equipment() {
             before a deposit is taken.
           </p>
           <p>{SITE_DELIVERY_PAGE_LINE}</p>
-          <CategoryStrip />
         </section>
 
         <div className="equipment-tabs">
-          <EquipmentBrowse headingId="equipment-heading" />
+          <EquipmentBrowse headingId="equipment-heading" compact />
         </div>
 
         <EquipmentDetails hideDelivery />
