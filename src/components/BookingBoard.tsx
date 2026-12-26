@@ -13,7 +13,7 @@ import {
   formatUsd,
 } from '../config/site'
 import { buildQuote, rangeHasHold, rentalDays, todayISO } from '../lib/booking'
-import { buildInquiryText, mailInquiryHref, whatsAppHref } from './InquiryButtons'
+import { buildInquiryText, mailInquiryHref } from './InquiryButtons'
 import BookingCalendar from './BookingCalendar'
 import JobSelector from './JobSelector'
 
@@ -270,7 +270,6 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
             <p className="contact-note">Check the iron, dates, name, phone, and terms, then send. Neal confirms before any card is charged.</p>
           )}
           <div className="booking-actions">
-            <a className="btn-whatsapp" href={whatsAppHref(inquiry)} target="_blank" rel="noreferrer">WhatsApp</a>
             <button type="submit" className="btn-primary">Send request</button>
           </div>
         </div>

@@ -11,6 +11,7 @@ import Reveal from '../components/Reveal'
 import JobSelector from '../components/JobSelector'
 import CategoryStrip from '../components/CategoryStrip'
 import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
+import MissingItemBox from '../components/MissingItemBox'
 import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
 
 export default function Home() {
@@ -78,7 +79,7 @@ export default function Home() {
               </div>
             </Reveal>
             <CategoryStrip />
-            <EquipmentBrowse headingId="fleet-heading" />
+            <EquipmentBrowse headingId="fleet-heading" homeActions />
           </div>
         </section>
 
@@ -268,6 +269,7 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <MissingItemBox />
       </main>
       <Footer />
     </>

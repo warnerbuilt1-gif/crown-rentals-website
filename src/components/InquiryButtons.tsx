@@ -1,4 +1,4 @@
-import { SITE_EMAIL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL_URI, SITE_WHATSAPP_URI } from '../config/site'
+import { SITE_EMAIL, SITE_PHONE_DISPLAY, SITE_PHONE_TEL_URI } from '../config/site'
 
 export function buildInquiryText(fields: {
   name?: string
@@ -22,11 +22,6 @@ export function buildInquiryText(fields: {
     .join('\n')
 }
 
-export function whatsAppHref(text?: string) {
-  if (!text) return SITE_WHATSAPP_URI
-  return `${SITE_WHATSAPP_URI}?text=${encodeURIComponent(text)}`
-}
-
 export function mailInquiryHref(subject: string, body: string) {
   return `mailto:${SITE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
@@ -36,14 +31,11 @@ type InquiryButtonsProps = {
   compact?: boolean
 }
 
-export default function InquiryButtons({ message, compact }: InquiryButtonsProps) {
+export default function InquiryButtons({ compact }: InquiryButtonsProps) {
   return (
     <div className={`inquiry-row${compact ? ' is-compact' : ''}`}>
       <a href={SITE_PHONE_TEL_URI} className="btn-primary">
         Call {SITE_PHONE_DISPLAY}
-      </a>
-      <a href={whatsAppHref(message)} className="btn-whatsapp" target="_blank" rel="noreferrer">
-        WhatsApp Neal
       </a>
     </div>
   )

@@ -3,10 +3,8 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import ProductGallery from './ProductGallery'
 import PriceBlock from './PriceBlock'
-import PhoneLink from './PhoneLink'
-import ReserveButton from './ReserveButton'
 import SpecList from './SpecList'
-import { ATTACHMENTS, EQUIPMENT_CATEGORIES, FLEET, categoryFromLocation, machineGoodFor, machineInCategory, machineKeySpecs } from '../config/site'
+import { ATTACHMENTS, EQUIPMENT_CATEGORIES, FLEET, SITE_PHONE_TEL_URI, categoryFromLocation, machineGoodFor, machineInCategory, machineKeySpecs } from '../config/site'
 import { useAvailabilityLabel } from '../lib/booking'
 
 type CategoryId = (typeof EQUIPMENT_CATEGORIES)[number]['id']
@@ -49,12 +47,11 @@ export default function EquipmentDetails({ category, slug, hideDelivery = false 
             />
             <div className="hero-actions equip-detail-actions">
               <Link href={`/book/?item=${machine.slug}`} className="btn-primary">
-                Book Now
+                Book dates
               </Link>
-              <PhoneLink className="btn-secondary" />
-              <ReserveButton slug={machine.slug} className="btn-secondary">
-                Request a quote
-              </ReserveButton>
+              <a href={SITE_PHONE_TEL_URI} className="btn-secondary">
+                Call or text
+              </a>
             </div>
             {machineGoodFor(machine.slug).length > 0 ? (
               <p className="detail-good-for">

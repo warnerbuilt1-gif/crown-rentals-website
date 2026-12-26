@@ -3,7 +3,7 @@ import Header from '../components/Header'
 import Footer from '../components/Footer'
 import { PhoneNumber } from '../components/PhoneLink'
 import BookingBoard from '../components/BookingBoard'
-import { SITE_ADDRESS, SITE_CITY, SITE_EMAIL, SITE_HOURS, SITE_NAME, SITE_OWNER, SITE_PHONE_DISPLAY, SITE_PHONE_TEL_URI, SITE_WHATSAPP_URI } from '../config/site'
+import { SITE_ADDRESS, SITE_CITY, SITE_EMAIL, SITE_HOURS, SITE_NAME, SITE_OWNER, SITE_PHONE_DISPLAY, SITE_PHONE_TEL_URI } from '../config/site'
 
 export default function Contact() {
   return (
@@ -35,11 +35,6 @@ export default function Contact() {
             {' · '}
             Or call <PhoneNumber className="footer-link" />.
           </p>
-          <div className="inquiry-row is-compact">
-            <a href={SITE_WHATSAPP_URI} className="btn-whatsapp" target="_blank" rel="noreferrer">
-              WhatsApp Neal
-            </a>
-          </div>
         </section>
 
         <div className="section-shell booking-page">

@@ -17,7 +17,7 @@ function EquipmentStatus({ slug }: { slug: string }) {
   return <span className="badge badge-status">{label}</span>
 }
 
-export default function EquipmentBrowse({ headingId, category }: { headingId?: string; category?: string }) {
+export default function EquipmentBrowse({ headingId, category, homeActions = false }: { headingId?: string; category?: string; homeActions?: boolean }) {
   const router = useRouter()
   const [query, setQuery] = useState('')
   const [tag, setTag] = useState<FilterId>(category ? (category as FilterId) : 'all')
@@ -122,10 +122,10 @@ export default function EquipmentBrowse({ headingId, category }: { headingId?: s
                   ) : null}
                   <div className="equip-card-actions">
                     <Link className="btn-primary" href={`/book/?item=${item.slug}`}>
-                      Check availability
+                      {homeActions ? 'Book dates' : 'Check availability'}
                     </Link>
                     <a className="btn-secondary" href={SITE_PHONE_TEL_URI}>
-                      Call to reserve
+                      {homeActions ? 'Call or text' : 'Call to reserve'}
                     </a>
                   </div>
                 </div>
