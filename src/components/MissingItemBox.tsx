@@ -17,7 +17,7 @@ export default function MissingItemBox() {
     <section className="section" aria-labelledby="missing-heading">
       <div className="section-shell">
         <form className="missing-box" onSubmit={send}>
-          <h2 id="missing-heading" className="panel-title">Don&apos;t see it? Tell us.</h2>
+          <h2 id="missing-heading" className="panel-title">Missing a machine? Tell us.</h2>
           <label className="form-field">
             <span>What did you need that we didn&apos;t have?</span>
             <input

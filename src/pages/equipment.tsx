@@ -20,8 +20,7 @@ export default function Equipment() {
           <p className="kicker">Current lot</p>
           <h1>Equipment rental in Anaconda, MT</h1>
           <p>
-            Pick a category, then the machine. Day rate, week rate, and deposit are on every card. There is no sales tax. Neal confirms the window
-            before a deposit is taken.
+            Day rate, week rate, and deposit are on every card. There is no sales tax. Neal confirms the window before a deposit is taken.
           </p>
           <p>{SITE_DELIVERY_PAGE_LINE}</p>
         </section>

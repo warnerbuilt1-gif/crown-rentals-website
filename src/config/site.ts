@@ -499,17 +499,17 @@ export const HOME_FAQS = [
   {
     question: 'What can I rent right now?',
     answer:
-      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, and concrete tools — Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call Neal to confirm what is on the lot for your dates.',
+      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, and concrete tools: Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call or text Neal to confirm availability for your dates.',
   },
   {
     question: 'Do attachments come with the skid steer?',
     answer:
-      'The machine rents as a skid steer. Attachments are reserved with it so you leave with the right iron, not a leftover bucket. Tell us the job and we will kit it out.',
+      'The skid steer rents with attachments. Tell Neal the job and book the attachments with the machine. The standard bucket is included.',
   },
   {
     question: 'How do I reserve a machine?',
     answer:
-      'Open Book, tap the job, pick dates on the calendar, and send guest checkout. Or call or text. Neal confirms the window, then sends a Stripe link for the deposit. Call early for same-day rental.',
+      'Open Book dates, tap the job, pick dates on the calendar, and send guest checkout. Or call or text. Neal confirms the window, then sends a Stripe link for the deposit. Call early for same-day rental.',
   },
   {
     question: 'What do I need to rent?',
@@ -529,12 +529,12 @@ export const HOME_FAQS = [
   {
     question: 'Do you rent concrete finishing tools?',
     answer:
-      'Yes. Third Coast power trowel, Texas fresno with a bull float, knee boards, a finishing kit, and a walk-behind concrete saw. Kit the pour together so you are not missing an edger on a wet slab.',
+      'Yes. Third Coast power trowel, Texas fresno with a bull float, knee boards, a finishing kit, and a walk-behind concrete saw.',
   },
   {
     question: 'Can I book dates on the site?',
     answer:
-      `Yes. Open Book, pick the job or check the machines, then tap start and return on the calendar. The quote updates with days, weekly billing, deposit, and delivery. ${SITE_DELIVERY_LINE} Guest checkout sends the request. Neal confirms, then sends a card link for the deposit.`,
+      `Yes. Open Book dates, pick the job or check the machines, then tap start and return on the calendar. The quote updates with days, weekly billing, deposit, and delivery. ${SITE_DELIVERY_LINE} Guest checkout sends the request. Neal confirms, then sends a card link for the deposit.`,
   },
 ] as const
 
@@ -584,13 +584,13 @@ export const JOB_GUIDES = [
 ] as const
 
 export const FIRST_RUN_LINE =
-  'Neal can walk you through the controls and safety basics at delivery or pickup. Call or text to ask.'
+  'Neal walks you through the controls and safety basics at delivery or pickup. Call or text to ask.'
 
 export const FAQ_PAGE = [
   {
     question: 'How do I book a machine?',
     answer:
-      'Open Book, pick the job or check the machines, then tap start and return on the calendar. Guest checkout sends the request. Or call or text. Neal confirms the window, then sends a Stripe link for the deposit.',
+      'Open Book dates, pick the job or check the machines, then tap start and return on the calendar. Guest checkout sends the request. Or call or text. Neal confirms the window, then sends a Stripe link for the deposit.',
   },
   {
     question: 'Do you deliver, and what does it cost?',
@@ -620,7 +620,7 @@ export const FAQ_PAGE = [
   {
     question: 'What if a machine breaks down?',
     answer:
-      "Call or text Neal right away. We'll troubleshoot it with you, and if needed, repair or swap the machine as soon as possible. Repair costs depend on the cause: normal wear is on us, while damage from misuse or accidents is billed to the renter.",
+      'Call or text Neal right away. We troubleshoot with you and repair or swap the machine. Repair costs depend on the cause: normal wear is on us. Damage from misuse or accidents is billed to the renter.',
   },
 ] as const
 
@@ -696,19 +696,19 @@ export const SERVICE_AREAS = [
     slug: 'butte-mt',
     path: '/equipment-rental-butte-mt/',
     city: 'Butte',
-    lead: `Crown Rentals delivers from the Anaconda yard to Butte. Skid steer, mini excavator, boom, trench roller, plate, and concrete tools. ${SITE_DELIVERY_LINE} Butte is in our $95 delivery zone, with direct runs over from our Anaconda yard.`,
+    lead: `Crown Rentals delivers from the Anaconda yard to Butte. Skid steer, mini excavator, boom, trench roller, plate, and concrete tools. ${SITE_DELIVERY_LINE}`,
   },
   {
     slug: 'deer-lodge-mt',
     path: '/equipment-rental-deer-lodge-mt/',
     city: 'Deer Lodge',
-    lead: `Deer Lodge jobs are served from Anaconda. ${SITE_DELIVERY_LINE} Serving Deer Lodge jobs up the valley—pick up free in Anaconda or call for a delivery quote.`,
+    lead: `Deer Lodge jobs are served from Anaconda. ${SITE_DELIVERY_LINE} Pick up free in Anaconda or call for a delivery quote.`,
   },
   {
     slug: 'philipsburg-mt',
     path: '/equipment-rental-philipsburg-mt/',
     city: 'Philipsburg',
-    lead: `Philipsburg and the surrounding valley are on the delivery route. Reserve the iron, then Neal confirms the window. ${SITE_DELIVERY_LINE} Philipsburg is in our $95 delivery zone, covering jobs along the Pintler corridor and Flint Creek Valley.`,
+    lead: `Philipsburg jobs are served from Anaconda. Book dates, then Neal confirms the window. ${SITE_DELIVERY_LINE}`,
   },
 ] as const
 

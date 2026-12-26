@@ -6,7 +6,7 @@ import {
   formatUsd,
 } from './site'
 
-export const CTA_PRIMARY = 'Reserve dates'
+export const CTA_PRIMARY = 'Book dates'
 export const CTA_SECONDARY = `Call or text ${SITE_PHONE_DISPLAY}`
 export const CTA_PHOTO = 'Text a photo'
 

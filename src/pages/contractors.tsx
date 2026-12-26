@@ -57,10 +57,9 @@ export default function Contractors() {
       <main id="main">
         <section className="page-hero">
           <p className="kicker">Accounts</p>
-          <h1>Contractor Accounts</h1>
+          <h1>Contractor accounts</h1>
           <p>
-            Crown Rentals works with local contractors in Anaconda, Butte and the surrounding area. Set up an account
-            for faster booking and repeat rentals.
+            Set up a contractor account for rentals in Anaconda, Butte, and nearby towns.
           </p>
           <div className="hero-actions page-actions">
             <PhoneLink className="btn-primary" />

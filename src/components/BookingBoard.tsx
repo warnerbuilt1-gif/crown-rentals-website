@@ -114,7 +114,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
       <div className="booking-main">
         <section className="booking-panel">
           <p className="kicker">What do you need</p>
-          <h2>Select the iron</h2>
+          <h2>Select equipment</h2>
           <JobSelector selected={slugs} onSelect={setSlugs} />
           <div className="booking-machines">
             {FLEET.map((item) => (
@@ -182,7 +182,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
             <span>Job and site</span>
             <textarea rows={3} value={job} onChange={(event) => setJob(event.target.value)} placeholder="What is the work and where is it?" />
           </label>
-          {conflict ? <p className="booking-warn">A gold day in this range is already requested. Send it anyway — Neal will confirm what is actually open.</p> : null}
+          {conflict ? <p className="booking-warn">A gold day in this range is already requested. Send the request. Neal confirms what is open.</p> : null}
         </section>
       </div>
 
@@ -264,7 +264,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
           {sent ? (
             <p className="modal-confirm" role="status">Request opened in email. Neal confirms the window, then texts a secure card link for the deposit — no card on this site.</p>
           ) : (
-            <p className="contact-note">Check the iron, dates, name, phone, and terms, then send. Neal confirms before any card is charged.</p>
+            <p className="contact-note">Check the machines, dates, name, phone, and terms, then send. Neal confirms before any card is charged.</p>
           )}
           <div className="booking-actions">
             <button type="submit" className="btn-primary">Send request</button>
@@ -279,7 +279,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
               ? quote.lines.find((line) => line.label === 'Est. due')?.value === 'Call to confirm'
                 ? 'Call to confirm'
                 : formatUsd(quote.due, true)
-              : 'Pick iron'}
+              : 'Pick equipment'}
           </strong>
           <span>
             {selected.length

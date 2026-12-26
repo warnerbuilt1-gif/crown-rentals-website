@@ -24,7 +24,7 @@ export default function AreaPage({ area }: { area: Area }) {
           <h1>Equipment rental in {area.city}, MT</h1>
           <p>{area.lead}</p>
           <div className="hero-actions">
-            <Link href="/book/" className="btn-primary">Reserve dates</Link>
+            <Link href="/book/" className="btn-primary">Book dates</Link>
             <a href={SITE_PHONE_TEL_URI} className="btn-secondary">Call or text (406) 595-4472</a>
           </div>
         </section>

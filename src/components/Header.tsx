@@ -8,7 +8,7 @@ import { SITE_CREDENTIAL, SITE_NAME, SITE_PHONE_DISPLAY, SITE_SLOGAN } from '../
 const navItems = [
   { href: '/', label: 'Home' },
   { href: '/equipment', label: 'Equipment' },
-  { href: '/book', label: 'Book' },
+  { href: '/book', label: 'Book dates' },
   { href: '/attachments', label: 'Attachments' },
   { href: '/contractors', label: 'Contractors' },
   { href: '/about', label: 'About' },
@@ -27,7 +27,7 @@ export default function Header() {
   }
 
   const crumb = navItems.find((item) => item.href !== '/' && isActive(item.href))
-    ?? (router.pathname.startsWith('/contact') ? { href: '/contact', label: 'Reserve' } : undefined)
+    ?? (router.pathname.startsWith('/contact') ? { href: '/contact', label: 'Contact' } : undefined)
 
   useEffect(() => {
     setOpen(false)
@@ -119,8 +119,8 @@ export default function Header() {
                 {item.label}
               </Link>
             ))}
-            <Link href="/contact" aria-current={router.pathname.startsWith('/contact') ? 'page' : undefined}>
-              Reserve
+            <Link href="/book" aria-current={router.pathname.startsWith('/book') ? 'page' : undefined}>
+              Book dates
             </Link>
           </nav>
         </div>

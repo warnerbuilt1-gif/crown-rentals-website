@@ -29,7 +29,7 @@ export default function ReserveModal() {
       <div className="modal-sheet modal-sheet-booking" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <div className="modal-head">
           <p className="kicker">Book with {SITE_OWNER}</p>
-          <h2 id={titleId}>What do you need, and when?</h2>
+          <h2 id={titleId}>Book dates</h2>
           <button type="button" className="modal-close" onClick={closeReserve}>
             Close
           </button>

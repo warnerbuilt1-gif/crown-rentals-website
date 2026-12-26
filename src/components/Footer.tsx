@@ -9,10 +9,10 @@ export default function Footer() {
         <p className="kicker">Ready to rent</p>
         <h2 className="footer-title metal-text">{SITE_SLOGAN}</h2>
         <p className="footer-copy">
-          Call Neal with the job, the dates, and the machine. We will kit the rental and get you on the lot.
+          Call or text Neal with the job, the dates, and the machine.
         </p>
         <div className="hero-actions">
-          <Link href="/book" className="btn-primary">Reserve dates</Link>
+          <Link href="/book" className="btn-primary">Book dates</Link>
           <PhoneLink className="btn-secondary" />
         </div>
       </div>
@@ -35,12 +35,12 @@ export default function Footer() {
             <Link key={area.slug} href={area.path}>{area.city} rental</Link>
           ))}
           <Link href="/equipment">Equipment</Link>
-          <Link href="/book">Book</Link>
+          <Link href="/book">Book dates</Link>
           <Link href="/attachments">Attachments</Link>
           <Link href="/contractors">Contractors</Link>
           <Link href="/about">About</Link>
           <Link href="/faq">FAQ</Link>
-          <Link href="/contact">Reserve</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
         <div>
           <p>

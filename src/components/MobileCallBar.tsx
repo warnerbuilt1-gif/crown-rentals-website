@@ -8,11 +8,11 @@ export default function MobileCallBar() {
 
   return (
     <div className={`mobile-call-bar${onBook ? ' is-book' : ''}`} aria-label="Quick contact actions">
-      <PhoneLink className="mobile-call-bar-btn mobile-call-bar-btn-call">Call</PhoneLink>
-      <TextPhotoLink className="mobile-call-bar-btn mobile-call-bar-btn-photo">Text Photo</TextPhotoLink>
+      <PhoneLink className="mobile-call-bar-btn mobile-call-bar-btn-call">Call or text</PhoneLink>
+      <TextPhotoLink className="mobile-call-bar-btn mobile-call-bar-btn-photo">Text a photo</TextPhotoLink>
       {onBook ? null : (
         <Link href="/book" className="mobile-call-bar-btn mobile-call-bar-btn-reserve">
-          Book Dates
+          Book dates
         </Link>
       )}
     </div>

@@ -17,10 +17,9 @@ export default function Contact() {
       <main id="main">
         <section className="page-hero">
           <p className="kicker">{SITE_CITY}, Montana · Run by {SITE_OWNER}</p>
-          <h1>Reserve equipment</h1>
+          <h1>Book dates</h1>
           <p>
-            Use the calendar to pick what you need and when. Guest checkout — no account. Neal confirms, then sends a
-            card link for the deposit.
+            Use the calendar to pick the machines and dates. Guest checkout, no account. Neal confirms, then sends a card link for the deposit.
           </p>
         </section>
 

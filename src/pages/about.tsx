@@ -4,7 +4,7 @@ import Footer from '../components/Footer'
 import Link from 'next/link'
 import ServiceMap from '../components/ServiceMap'
 import Reveal from '../components/Reveal'
-import { SITE_ADDRESS, SITE_CITY, SITE_HOURS, SITE_NAME, SITE_OWNER, SITE_REGION, SITE_TAGLINE } from '../config/site'
+import { SITE_ADDRESS, SITE_CITY, SITE_HOURS, SITE_NAME, SITE_OWNER, SITE_TAGLINE } from '../config/site'
 
 export default function About() {
   return (
@@ -18,10 +18,9 @@ export default function About() {
       <main id="main">
         <section className="page-hero">
           <p className="kicker">{SITE_CITY}, Montana · Run by {SITE_OWNER}</p>
-          <h1>About equipment rental in Anaconda, MT</h1>
+          <h1>About Crown Rentals in Anaconda, MT</h1>
           <p>
-            {SITE_TAGLINE} Neal runs the yard in {SITE_CITY} — maintained machines, a full attachment rack, concrete
-            finishing tools, and rentals that match the job.
+            {SITE_TAGLINE}
           </p>
         </section>
 
@@ -30,13 +29,10 @@ export default function About() {
             <div className="about-panel">
               <h2 className="panel-title">The yard</h2>
               <p>
-                Crown Rentals is {SITE_OWNER}&apos;s equipment yard at {SITE_ADDRESS}. You rent the machine, leave with
-                the attachments the job actually needs, and bring it back when the work is done.
+                Crown Rentals is {SITE_OWNER}&apos;s equipment yard at {SITE_ADDRESS}. Rent the machine, take the attachments for the job, and return it when the work is done.
               </p>
               <p>
-                The fleet is tight on purpose. Skid steer with a deep attachment list. A Cat 305.5E mini excavator. A Genie Z-34/22 boom lift for reach.
-                Compaction for the cut and the pad. Concrete tools for the pour — power trowel, Texas fresno with a bull float, knee
-                boards, finishing kit, and a saw.
+                The fleet is a skid steer with attachments, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, compaction equipment, and concrete tools: power trowel, Texas fresno with a bull float, knee boards, finishing kit, and a saw.
               </p>
               <p>
                 Hours are {SITE_HOURS}.
@@ -47,16 +43,14 @@ export default function About() {
             <div className="about-panel">
               <h2 className="panel-title">How we rent</h2>
               <p>
-                Call with the job, the site, and the dates. We will tell you what to take, what to leave, and how
-                pickup works from the {SITE_CITY}, {SITE_REGION} lot.
+                Call or text with the job, the site, and the dates. Neal confirms the machine, attachments, and pickup from the {SITE_CITY} yard.
               </p>
               <p>
-                The skid steer is the core. If the day is brush, holes, demo, or snow, we kit the attachments before
-                you roll. The mini excavator, Genie Z-34/22, compaction, and concrete tools rent on their own.
+                Book the skid steer with the attachments for brush, holes, demo, or snow. The mini excavator, Genie Z-34/22, compaction, and concrete tools rent on their own.
               </p>
               <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
               <p>Member of the American Rental Association (ARA).</p>
-              <Link href="/book/" className="btn-primary">Reserve dates</Link>
+              <Link href="/book/" className="btn-primary">Book dates</Link>
             </div>
           </Reveal>
         </section>

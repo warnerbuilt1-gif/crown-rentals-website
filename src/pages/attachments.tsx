@@ -20,8 +20,7 @@ export default function Attachments() {
           <p className="kicker">Skid steer rack</p>
           <h1>Skid steer attachments in Anaconda, MT</h1>
           <p>
-            The machine is half the rental. Tell us the work and we hang the right tool — dirt, brush, holes, demo,
-            snow, or finish grade.
+            Book the skid steer with the attachment for dirt, brush, holes, demo, snow, or finish grade.
           </p>
         </section>
 
@@ -45,7 +44,7 @@ export default function Attachments() {
               ))}
             </div>
             <div className="hero-actions page-actions">
-              <Link href="/book/?item=skid-steer" className="btn-primary">Reserve dates</Link>
+              <Link href="/book/?item=skid-steer" className="btn-primary">Book dates</Link>
               <Link href="/equipment" className="btn-secondary">See the skid steer</Link>
             </div>
             <TextPhotoHelper />

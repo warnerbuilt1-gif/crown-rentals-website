@@ -17,12 +17,12 @@ export default function NotFound() {
       <main id="main">
         <section className="page-hero">
           <p className="kicker">404</p>
-          <h1>That page is not in the yard.</h1>
-          <p>The equipment, the calendar, and the phone number are still here.</p>
+          <h1>Page not found</h1>
+          <p>Open equipment, book dates, or call or text Neal.</p>
           <div className="hero-actions">
             <Link href="/" className="btn-primary">Home</Link>
             <Link href="/equipment" className="btn-secondary">Equipment</Link>
-            <Link href="/book" className="btn-secondary">Reserve dates</Link>
+            <Link href="/book" className="btn-secondary">Book dates</Link>
             <PhoneLink className="btn-secondary" />
           </div>
         </section>

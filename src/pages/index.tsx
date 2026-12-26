@@ -49,7 +49,7 @@ export default function Home() {
                       {item.dailyRate == null ? null : <span> / day</span>}
                     </p>
                     <Link className="btn-primary" href={`/book/?item=${item.slug}`}>
-                      Reserve dates
+                      Book dates
                     </Link>
                   </div>
                 </article>
@@ -82,10 +82,9 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <p className="kicker">Calendar</p>
-                <h2 id="job-heading" className="section-title">What do you need, and when?</h2>
+                <h2 id="job-heading" className="section-title">Pick the job and dates</h2>
                 <p className="section-intro">
-                  Tap the job. The calendar opens with the right iron checked. Pick start and return, then send the
-                  request.
+                  Tap the job. The calendar opens with the matching machines checked. Pick start and return, then send the request.
                 </p>
               </div>
             </Reveal>
@@ -106,7 +105,7 @@ export default function Home() {
                 <p className="kicker">On the lot</p>
                 <h2 id="fleet-heading" className="section-title">The fleet</h2>
                 <p className="section-intro">
-                  Tap a category. The machines in that group are one more tap away, with the day rate and deposit on the card.
+                  Day rate and deposit are on every card.
                 </p>
                 <p className="section-intro">{SITE_DELIVERY_PAGE_LINE}</p>
               </div>
@@ -122,7 +121,7 @@ export default function Home() {
                 <p className="kicker">Skid steer rack</p>
                 <h2 id="attach-heading" className="section-title">Attachments</h2>
                 <p className="section-intro">
-                  Reserve the machine with the tools for dirt, brush, holes, demo, snow, and finish work.
+                  Book the skid steer with the attachment for dirt, brush, holes, demo, snow, or finish work.
                 </p>
               </div>
             </Reveal>
@@ -164,8 +163,7 @@ export default function Home() {
                 <p className="kicker">Slab work</p>
                 <h2 id="concrete-heading" className="section-title">Concrete tools</h2>
                 <p className="section-intro">
-                  Power trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Kit the pour, then cut
-                  the joints.
+                  Power trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw.
                 </p>
               </div>
             </Reveal>
@@ -180,7 +178,7 @@ export default function Home() {
               </div>
             </Reveal>
             <Link href="/equipment/#power-trowel" className="fleet-link">
-              See concrete on the lot
+              See concrete tools
             </Link>
           </div>
         </section>
@@ -190,7 +188,7 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <p className="kicker">How it works</p>
-                <h2 id="how-heading" className="section-title">Reserve. Load. Work.</h2>
+                <h2 id="how-heading" className="section-title">Book. Pick up. Work.</h2>
               </div>
             </Reveal>
             <div className="steps">
@@ -198,7 +196,7 @@ export default function Home() {
                 <article className="step">
                   <span>01</span>
                   <h3>Pick what and when</h3>
-                  <p>Tap the job, check the iron, and mark start and return on the calendar. The quote updates live.</p>
+                  <p>Tap the job, check the machines, and mark start and return on the calendar. The quote updates as you pick dates.</p>
                 </article>
               </Reveal>
               <Reveal delay={90}>
@@ -265,10 +263,9 @@ export default function Home() {
             <div className="attach-panel">
               <div className="section-head">
                 <p className="kicker">Owner</p>
-                <h2 id="neal-heading" className="section-title">Meet Neal, Owner and Operator</h2>
+                <h2 id="neal-heading" className="section-title">Neal Warner, owner and operator</h2>
                 <p className="section-intro">
-                  Neal runs Crown Rentals and has years of experience running Cat heavy equipment. He delivers, sets up,
-                  and can show you how to run the machine. Call or text Neal directly.
+                  Neal runs Crown Rentals. He delivers, sets up, and walks you through the controls. Call or text Neal.
                 </p>
                 <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
                 <p>Member of the American Rental Association (ARA).</p>
@@ -286,7 +283,7 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <p className="kicker">Questions</p>
-                <h2 id="faq-heading" className="section-title">Straight answers</h2>
+                <h2 id="faq-heading" className="section-title">Rental questions</h2>
                 <p className="section-intro">Serving {SITE_SERVICE_AREA}.</p>
               </div>
             </Reveal>
