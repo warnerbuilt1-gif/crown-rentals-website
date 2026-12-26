@@ -40,8 +40,8 @@ function matchesFilter(item: (typeof FLEET)[number], filter: FilterId) {
   if (filter === 'earthmoving') return item.slug === 'skid-steer' || item.slug === 'excavator'
   if (filter === 'lifts') return item.slug === 'z-boom'
   if (filter === 'compaction') return item.slug === 'trench-roller' || item.slug === 'plate-wacker'
-  if (filter === 'trailers') return item.groups.includes('trailers')
-  return item.groups.includes('concrete')
+  if (filter === 'trailers') return item.groups.some((group) => group === 'trailers')
+  return item.groups.some((group) => group === 'concrete')
 }
 
 function FleetStatus({ slug }: { slug: string }) {
