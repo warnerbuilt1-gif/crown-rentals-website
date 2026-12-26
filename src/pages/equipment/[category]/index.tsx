@@ -16,7 +16,9 @@ export default function CategoryPage({ category }: Props) {
       ? `Hand Tool Rentals in Anaconda, MT | ${SITE_NAME}`
       : item.id === 'lifts'
         ? `Lift Rentals in Anaconda, MT | ${SITE_NAME}`
-        : `${item.label} Rental in Anaconda, MT | ${SITE_NAME}`
+        : item.id === 'trailers'
+          ? `Trailer Rentals in Anaconda, MT | ${SITE_NAME}`
+          : `${item.label} Rental in Anaconda, MT | ${SITE_NAME}`
   const description = `Rent ${item.label.toLowerCase()} equipment in Anaconda, MT. Day and week rates, no sales tax. Call Crown Rentals.`
 
   return (

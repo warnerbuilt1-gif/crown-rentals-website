@@ -52,6 +52,9 @@ export default function ProductGallery({ images, alt, position = 'center center'
           draggable={false}
           sizes="(max-width: 860px) 100vw, 50vw"
           style={{ objectFit: fit, objectPosition: position }}
+          onError={(event) => {
+            event.currentTarget.style.display = 'none'
+          }}
         />
         {canOrbit ? <span className="gallery-360">360 · swipe to rotate</span> : null}
         {canOrbit ? (

@@ -41,6 +41,7 @@ export const EQUIPMENT_CATEGORIES = [
   { id: 'landscaping', label: 'Landscaping', blurb: 'Skid steer and plate, with rake, cutter, and sweeper.' },
   { id: 'concrete', label: 'Concrete', blurb: 'Power trowel, saw, and the finish kit.' },
   { id: 'hand-tools', label: 'Hand tools', blurb: 'Texas fresno with a bull float, knee boards, and hand floats.' },
+  { id: 'trailers', label: 'Trailers', blurb: "24' tilt deck and 18' dump trailer." },
 ] as const
 
 export const FILTER_TAGS = EQUIPMENT_CATEGORIES
@@ -371,6 +372,60 @@ export const FLEET = [
     fit: 'contain',
     alt: 'Concrete finishing tool kit',
   },
+  {
+    slug: 'tilt-deck',
+    name: "24' Tilt Deck Trailer",
+    kicker: 'Trailer',
+    category: 'trailer',
+    groups: ['trailers'],
+    featured: false,
+    status: 'Available now',
+    dailyRate: 165,
+    deposit: 300,
+    summary: '24\' tilt deck equipment trailer, 16K axles, electric brakes, 2-5/16" hitch, 7-pin plug, 3/4-ton truck + brake controller required.',
+    details:
+      '24\' tilt deck equipment trailer, 16K axles, electric brakes, 2-5/16" hitch, 7-pin plug, 3/4-ton truck + brake controller required.',
+    specs: [
+      { label: 'Deck', value: "24' tilt deck" },
+      { label: 'Axles', value: '16K' },
+      { label: 'Brakes', value: 'Electric' },
+      { label: 'Hitch', value: '2-5/16"' },
+      { label: 'Plug', value: '7-pin' },
+      { label: 'Towing', value: '3/4-ton truck + brake controller required' },
+    ],
+    image: '/tilt-deck-trailer.jpg',
+    gallery: ['/tilt-deck-trailer.jpg'],
+    imagePosition: 'center center',
+    fit: 'contain',
+    alt: "24' tilt deck equipment trailer",
+  },
+  {
+    slug: 'dump-trailer',
+    name: "18' Dump Trailer",
+    kicker: 'Trailer',
+    category: 'trailer',
+    groups: ['trailers'],
+    featured: false,
+    status: 'Available now',
+    dailyRate: 150,
+    deposit: 300,
+    summary: '18\' hydraulic dump trailer, 14K axles, electric brakes, 2-5/16" hitch, 7-pin plug, 3/4-ton truck + brake controller required.',
+    details:
+      '18\' hydraulic dump trailer, 14K axles, electric brakes, 2-5/16" hitch, 7-pin plug, 3/4-ton truck + brake controller required.',
+    specs: [
+      { label: 'Deck', value: "18' hydraulic dump" },
+      { label: 'Axles', value: '14K' },
+      { label: 'Brakes', value: 'Electric' },
+      { label: 'Hitch', value: '2-5/16"' },
+      { label: 'Plug', value: '7-pin' },
+      { label: 'Towing', value: '3/4-ton truck + brake controller required' },
+    ],
+    image: '/dump-trailer.jpg',
+    gallery: ['/dump-trailer.jpg'],
+    imagePosition: 'center center',
+    fit: 'contain',
+    alt: "18' hydraulic dump trailer",
+  },
 ] as const
 
 const SPEC_GAP = '[PLACEHOLDER: spec]'
@@ -499,7 +554,7 @@ export const HOME_FAQS = [
   {
     question: 'What can I rent right now?',
     answer:
-      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, and concrete tools: Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call or text Neal to confirm availability for your dates.',
+      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, a 24\' tilt deck trailer, an 18\' dump trailer, and concrete tools: Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call or text Neal to confirm availability for your dates.',
   },
   {
     question: 'Do attachments come with the skid steer?',
@@ -580,6 +635,12 @@ export const JOB_GUIDES = [
     label: 'Cut joints or pavement',
     hint: 'Saw',
     slugs: ['concrete-saw'],
+  },
+  {
+    id: 'haul',
+    label: 'Haul equipment or debris',
+    hint: 'Trailers',
+    slugs: ['tilt-deck', 'dump-trailer'],
   },
 ] as const
 

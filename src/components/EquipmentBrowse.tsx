@@ -108,6 +108,11 @@ export default function EquipmentBrowse({
                     fill
                     sizes="(max-width: 800px) 100vw, (max-width: 1100px) 50vw, 33vw"
                     style={{ objectFit: item.fit, objectPosition: item.imagePosition }}
+                    onError={(event) => {
+                      event.currentTarget.style.display = 'none'
+                      const skeleton = event.currentTarget.parentElement?.querySelector('.equip-skeleton-fill')
+                      if (skeleton instanceof HTMLElement) skeleton.style.display = 'none'
+                    }}
                   />
                   <div className="equip-badges">
                     {item.featured ? <span className="badge badge-featured">Featured</span> : null}
