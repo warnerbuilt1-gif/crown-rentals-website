@@ -41,7 +41,7 @@ export const EQUIPMENT_CATEGORIES = [
   { id: 'landscaping', label: 'Landscaping', blurb: 'Skid steer and plate, with rake, cutter, and sweeper.' },
   { id: 'concrete', label: 'Concrete', blurb: 'Power trowel, saw, and the finish kit.' },
   { id: 'hand-tools', label: 'Hand tools', blurb: 'Texas fresno with a bull float, knee boards, and hand floats.' },
-  { id: 'trailers', label: 'Trailers', blurb: "24' tilt deck and 18' dump trailer." },
+  { id: 'trailers', label: 'Trailers', blurb: "24' tilt deck, 18' dump trailer, and 16' flatbed with ramps." },
 ] as const
 
 export const FILTER_TAGS = EQUIPMENT_CATEGORIES
@@ -170,8 +170,8 @@ export const FLEET = [
       { label: 'Dig depth', value: '12 ft 8 in' },
       { label: 'Towing', value: 'Trailer it.' },
     ],
-    image: '/cat-3055e.png',
-    gallery: ['/cat-3055e.png'],
+    image: '/cat-3055e.jpg',
+    gallery: ['/cat-3055e.jpg'],
     imagePosition: 'center center',
     fit: 'contain',
     alt: 'Caterpillar 305.5E mini excavator',
@@ -427,6 +427,33 @@ export const FLEET = [
     alt: "18' hydraulic dump trailer",
   },
   {
+    slug: 'flatbed-16',
+    name: "16' Flatbed Trailer",
+    kicker: 'Trailer',
+    category: 'trailer',
+    groups: ['trailers'],
+    featured: false,
+    status: 'Available now',
+    dailyRate: null,
+    weeklyRate: null,
+    deposit: null,
+    summary: "16' flatbed trailer with ramps, not a tilt deck.",
+    details: "16' flatbed trailer with loading ramps. Not a tilt deck. Axles: [PLACEHOLDER]. Brakes: [PLACEHOLDER]. Hitch: [PLACEHOLDER]. Plug: [PLACEHOLDER]. Tow vehicle: [PLACEHOLDER].",
+    specs: [
+      { label: 'Deck', value: "16' flatbed" },
+      { label: 'Loading', value: 'Ramps, not tilt' },
+      { label: 'Axles', value: '[PLACEHOLDER]' },
+      { label: 'Brakes', value: '[PLACEHOLDER]' },
+      { label: 'Hitch', value: '[PLACEHOLDER]' },
+      { label: 'Towing', value: '[PLACEHOLDER]' },
+    ],
+    image: '/flatbed-16-ramps.jpg',
+    gallery: ['/flatbed-16-ramps.jpg'],
+    imagePosition: 'center center',
+    fit: 'contain',
+    alt: "16' flatbed trailer with loading ramps",
+  },
+  {
     slug: 'lawn-vacuum',
     name: 'Agri-Fab 45-0577 Tow-Behind Lawn Vacuum',
     kicker: 'Lawn vacuum',
@@ -591,7 +618,7 @@ export const HOME_FAQS = [
   {
     question: 'What can I rent right now?',
     answer:
-      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, a 24\' tilt deck trailer, an 18\' dump trailer, and concrete tools: Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call or text Neal to confirm availability for your dates.',
+      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, a 24\' tilt deck trailer, an 18\' dump trailer, a 16\' flatbed with ramps, and concrete tools: Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call or text Neal to confirm availability for your dates.',
   },
   {
     question: 'Do attachments come with the skid steer?',
@@ -677,7 +704,7 @@ export const JOB_GUIDES = [
     id: 'haul',
     label: 'Haul equipment or debris',
     hint: 'Trailers',
-    slugs: ['tilt-deck', 'dump-trailer'],
+    slugs: ['tilt-deck', 'dump-trailer', 'flatbed-16'],
   },
 ] as const
 

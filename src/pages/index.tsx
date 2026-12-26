@@ -2,12 +2,10 @@ import Seo from '../components/Seo'
 import HomeHeader from '../components/HomeHeader'
 import HomeFooter from '../components/HomeFooter'
 import HomeFleet from '../components/HomeFleet'
-import FaqList from '../components/FaqList'
 import PhoneLink from '../components/PhoneLink'
 import ReserveButton from '../components/ReserveButton'
 import {
   ATTACHMENTS,
-  SITE_ADDRESS,
   SITE_CONSTRUCTION_URL,
   SITE_DELIVERY_LINE,
   SITE_HOURS,
@@ -19,33 +17,6 @@ import {
 } from '../config/site'
 
 const HOME_ATTACHMENTS = ATTACHMENTS.slice(0, 8)
-
-const HOME_FAQS = [
-  {
-    question: 'Which machines are on the homepage fleet?',
-    answer:
-      'Cat 242D3, Cat 305.5E, Genie Z-34/22, MQ RAMMAX 1575, Third Coast SP210, Third Coast CT36, Husqvarna FS 400, Texas Fresno & Bull Float, Knee Boards, and Finishing Tools.',
-  },
-  {
-    question: 'Do attachments come with the skid steer?',
-    answer:
-      'The standard bucket is included. Other attachments have their own day and week rates and are reserved with the skid steer.',
-  },
-  {
-    question: 'How do pickup and delivery work?',
-    answer: `Yard pickup is free at ${SITE_ADDRESS}. ${SITE_DELIVERY_LINE} Farther out, call for a quote.`,
-  },
-  {
-    question: 'What truck do I need to haul a machine?',
-    answer:
-      'Minimum 3/4-ton truck (2500/250/2500HD), 14,000 lb GVWR trailer, 2-5/16 in. ball or pintle hitch that matches the coupler, and a working electric brake controller with a 7-way plug.',
-  },
-  {
-    question: 'How many hours are included?',
-    answer:
-      '10 hours per day and 40 hours per week. Extra hours bill prorated at 1/8 of the daily rate.',
-  },
-] as const
 
 export default function Home() {
   return (
@@ -162,15 +133,6 @@ export default function Home() {
                 Get a construction estimate
               </a>
             </aside>
-          </div>
-        </section>
-
-        <section className="section" aria-labelledby="faq-heading">
-          <div className="section-shell">
-            <div className="section-head">
-              <h2 id="faq-heading" className="section-title">FAQ</h2>
-            </div>
-            <FaqList items={HOME_FAQS} />
           </div>
         </section>
       </main>

@@ -17,6 +17,7 @@ const HOME_FLEET_SLUGS = [
   'texas-fresno',
   'knee-boards',
   'finishing-tools',
+  'flatbed-16',
 ] as const
 
 const FILTERS = [
@@ -25,6 +26,7 @@ const FILTERS = [
   { id: 'lifts', label: 'Lifts' },
   { id: 'compaction', label: 'Compaction' },
   { id: 'concrete', label: 'Concrete' },
+  { id: 'trailers', label: 'Trailers' },
 ] as const
 
 type FilterId = (typeof FILTERS)[number]['id']
@@ -38,6 +40,7 @@ function matchesFilter(item: (typeof FLEET)[number], filter: FilterId) {
   if (filter === 'earthmoving') return item.slug === 'skid-steer' || item.slug === 'excavator'
   if (filter === 'lifts') return item.slug === 'z-boom'
   if (filter === 'compaction') return item.slug === 'trench-roller' || item.slug === 'plate-wacker'
+  if (filter === 'trailers') return item.groups.includes('trailers')
   return item.groups.includes('concrete')
 }
 
@@ -88,9 +91,9 @@ export default function HomeFleet() {
                   <Link href={`/equipment/${item.groups[0]}/${item.slug}/`}>{item.name}</Link>
                 </h3>
                 <p className="home-fleet-price">
-                  {item.dailyRate == null ? 'Call for rate' : `${formatUsd(item.dailyRate)} / day`}
-                  {week == null ? null : ` · ${formatUsd(week)} / week`}
-                  {` · ${item.deposit == null ? 'Call' : formatUsd(item.deposit)} deposit hold`}
+                  {item.dailyRate == null ? '$[PLACEHOLDER] / day' : `${formatUsd(item.dailyRate)} / day`}
+                  {item.dailyRate == null ? ' · $[PLACEHOLDER] / week' : week == null ? null : ` · ${formatUsd(week)} / week`}
+                  {` · ${item.deposit == null ? '$[PLACEHOLDER]' : formatUsd(item.deposit)} deposit hold`}
                 </p>
                 <ul className="home-fleet-specs">
                   {item.specs.slice(0, 3).map((spec) => (

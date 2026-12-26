@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import { useEffect, useId, useRef, useState } from 'react'
-import PhoneLink, { TextPhotoLink } from './PhoneLink'
+import PhoneLink from './PhoneLink'
 import { SITE_CREDENTIAL, SITE_NAME, SITE_SLOGAN } from '../config/site'
 
 const navItems = [
@@ -87,7 +87,6 @@ export default function Header() {
         </nav>
 
         <div className="header-tools">
-          <TextPhotoLink className="text-photo-desktop">Text a photo</TextPhotoLink>
           <PhoneLink className="header-phone" />
           <button
             ref={toggleRef}
