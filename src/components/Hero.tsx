@@ -31,7 +31,6 @@ export default function Hero() {
         </Link>
         <PhoneLink className="btn-secondary">{CTA_SECONDARY}</PhoneLink>
       </div>
-      <p className="hero-note">Skid steer · Mini excavator · Genie Z-34/22 · Compaction · Concrete tools</p>
     </section>
   )
 }

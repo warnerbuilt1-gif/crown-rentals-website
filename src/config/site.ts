@@ -534,7 +534,7 @@ export const HOME_FAQS = [
   {
     question: 'Can I book dates on the site?',
     answer:
-      `Yes. Open Book dates, pick the job or check the machines, then tap start and return on the calendar. The quote updates with days, weekly billing, deposit, and delivery. ${SITE_DELIVERY_LINE} Guest checkout sends the request. Neal confirms, then sends a card link for the deposit.`,
+      'Yes. Open Book dates, pick the job or check the machines, then tap start and return on the calendar. The quote updates with days, weekly billing, deposit, and delivery. Guest checkout sends the request. Neal confirms, then sends a card link for the deposit.',
   },
 ] as const
 
@@ -690,7 +690,7 @@ export const SERVICE_AREAS = [
     slug: 'anaconda-mt',
     path: '/equipment-rental-anaconda-mt/',
     city: 'Anaconda',
-    lead: `The yard is at 2121 Garfield St in Anaconda. Call early for same-day rental. ${SITE_DELIVERY_LINE} Pick up free right here in Anaconda or get $95 local jobsite delivery.`,
+    lead: `The yard is at 2121 Garfield St in Anaconda. Call early for same-day rental. ${SITE_DELIVERY_LINE} Yard pickup free.`,
   },
   {
     slug: 'butte-mt',

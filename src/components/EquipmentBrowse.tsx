@@ -68,7 +68,7 @@ export default function EquipmentBrowse({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search skid steer, trowel, concrete saw…"
+            placeholder="Search equipment"
           />
         </label>
         <div className="browse-tags" role="group" aria-label="Filter by type">

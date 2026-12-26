@@ -18,7 +18,7 @@ export default function Book() {
           <p className="kicker">Calendar</p>
           <h1>Book equipment in Anaconda, MT</h1>
           <p>
-            Tap the job, check the machines, and pick start and return on the calendar. The quote shows days, weekly billing, deposit, and delivery. {SITE_DELIVERY_LINE} Guest checkout, no account. Neal confirms, then sends a card link for the deposit.
+            Tap the job, check the machines, and pick start and return on the calendar. The quote shows days, weekly billing, deposit, and delivery. Guest checkout, no account. Neal confirms, then sends a card link for the deposit.
           </p>
           <p>Owner-operated by Neal</p>
         </section>

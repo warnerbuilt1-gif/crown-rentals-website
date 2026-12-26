@@ -79,7 +79,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
     machine: selected.map((item) => item.name).join(', '),
     attachments: [
       attachments,
-      delivery ? SITE_DELIVERY_LINE : `Yard pickup. ${SITE_DELIVERY_LINE}`,
+      delivery ? SITE_DELIVERY_LINE : 'Yard pickup free',
       `Window: ${windowSlot}`,
       email ? `Email: ${email}` : '',
       `Est. due: ${quote.lines.find((line) => line.label === 'Est. due')?.value ?? ''}`,

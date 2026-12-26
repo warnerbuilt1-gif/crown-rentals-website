@@ -12,7 +12,7 @@ import JobSelector from '../components/JobSelector'
 import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
 import MissingItemBox from '../components/MissingItemBox'
 import TextPhotoHelper from '../components/TextPhotoHelper'
-import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, formatUsd, machineInCategory } from '../config/site'
+import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, attachmentRateLabel, formatUsd, machineInCategory } from '../config/site'
 
 export default function Home() {
   return (
@@ -210,7 +210,7 @@ export default function Home() {
                 <article className="step">
                   <span>03</span>
                   <h3>Pickup or delivery</h3>
-                  <p>Choose morning or afternoon. {SITE_DELIVERY_LINE}</p>
+                  <p>Choose morning or afternoon.</p>
                 </article>
               </Reveal>
             </div>
@@ -220,7 +220,7 @@ export default function Home() {
         <section className="section" aria-labelledby="area-heading">
           <div className="section-shell">
             <h2 id="area-heading">Equipment rental across Southwest Montana</h2>
-            <p>The yard is in Anaconda. {SITE_DELIVERY_LINE}</p>
+            <p>The yard is in Anaconda.</p>
             <p>
               {SERVICE_AREAS.map((area, index) => (
                 <span key={area.slug}>
@@ -247,8 +247,7 @@ export default function Home() {
                 <p className="kicker">From the valley</p>
                 <h2 id="trust-heading" className="section-title">How the yard works</h2>
                 <p className="section-intro">
-                  Serving {SITE_SERVICE_AREA}. Hold the machine for two hours on request. Neal confirms rate, deposit,
-                  and pickup before the clock starts.
+                  Hold the machine for two hours on request. Neal confirms rate, deposit, and pickup before the clock starts.
                 </p>
               </div>
             </Reveal>
@@ -265,7 +264,7 @@ export default function Home() {
                 <p className="kicker">Owner</p>
                 <h2 id="neal-heading" className="section-title">Neal Warner, owner and operator</h2>
                 <p className="section-intro">
-                  Neal runs Crown Rentals. He delivers, sets up, and walks you through the controls. Call or text Neal.
+                  Neal runs Crown Rentals. He delivers and sets up the machine. Call or text Neal.
                 </p>
                 <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
                 <p>Member of the American Rental Association (ARA).</p>
@@ -284,7 +283,6 @@ export default function Home() {
               <div className="section-head">
                 <p className="kicker">Questions</p>
                 <h2 id="faq-heading" className="section-title">Rental questions</h2>
-                <p className="section-intro">Serving {SITE_SERVICE_AREA}.</p>
               </div>
             </Reveal>
             <div className="faq-grid">

@@ -26,8 +26,8 @@ export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRat
         </ul>
         <p className="price-note">
           {compact
-            ? 'No sales tax. The deposit is a hold, not part of the rental.'
-            : 'No sales tax. The deposit is a card hold and releases when the unit is walked back in.'}
+            ? 'The deposit is a hold, not part of the rental.'
+            : 'The deposit is a card hold and releases when the unit is walked back in.'}
         </p>
       </div>
     )
@@ -63,8 +63,8 @@ export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRat
       </ul>
       <p className="price-note">
         {compact
-          ? 'No sales tax. The deposit is a hold, not part of the rental.'
-          : 'No sales tax. The deposit is a card hold and releases when the unit is walked back in.'}
+          ? 'The deposit is a hold, not part of the rental.'
+          : 'The deposit is a card hold and releases when the unit is walked back in.'}
       </p>
     </div>
   )
