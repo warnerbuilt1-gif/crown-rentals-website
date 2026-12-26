@@ -222,7 +222,7 @@ img {
 }
 
 .header-bar {
-  max-width: 72rem;
+  max-width: 90rem;
   margin: 0 auto;
   padding: 0.55rem 1.25rem;
   display: flex;
@@ -319,6 +319,7 @@ img {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   color: rgba(244, 230, 212, 0.78);
   transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
 }
@@ -937,12 +938,15 @@ img {
   max-width: 72rem;
   margin: 0 auto;
   padding: 0 1.25rem 4rem;
+  min-width: 0;
 }
 
 .detail-card {
   display: grid;
   gap: 0;
   overflow: hidden;
+  min-width: 0;
+  max-width: 100%;
   scroll-margin-top: 5.5rem;
   border-radius: 0.9rem;
   border: 1px solid var(--line);
@@ -959,6 +963,8 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  min-width: 0;
+  max-width: 100%;
   padding: 1.5rem 1.45rem 1.65rem;
 }
 
@@ -987,8 +993,36 @@ img {
 }
 
 @media (max-width: 859px) {
+  .detail-copy,
+  .gallery,
+  .price-block,
+  .spec-list,
+  .detail-attach {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .detail-copy {
-    order: -1;
+    padding: 1.1rem 1rem 1.25rem;
+  }
+
+  .spec-list div {
+    grid-template-columns: minmax(0, 7.2rem) minmax(0, 1fr);
+  }
+
+  .detail-attach,
+  .price-lines strong,
+  .price-line-rule {
+    overflow-wrap: anywhere;
+  }
+
+  .equip-detail-actions a,
+  .equip-detail-actions button {
+    max-width: 100%;
+    white-space: normal;
+    letter-spacing: 0.06em;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
   }
 }
 
@@ -1288,14 +1322,14 @@ img {
 }
 
 .text-photo-desktop {
-  align-items: flex-end;
-  flex-direction: column;
-  gap: 0.05rem;
+  align-items: center;
   min-height: 2.65rem;
   justify-content: center;
   padding: 0.35rem 0.15rem;
   text-decoration: none;
+  white-space: nowrap;
   line-height: 1.15;
+  color: var(--copper-light);
 }
 
 .text-photo-desktop strong {
@@ -1775,6 +1809,7 @@ button.btn-primary:disabled {
   display: flex;
   justify-content: space-between;
   gap: 0.8rem;
+  min-width: 0;
   padding: 0.32rem 0;
   border-top: 1px solid var(--line);
   font-size: 0.92rem;
@@ -1785,6 +1820,7 @@ button.btn-primary:disabled {
 }
 
 .price-lines strong {
+  min-width: 0;
   color: var(--cream);
   font-weight: 600;
   text-align: right;
@@ -2758,6 +2794,8 @@ button.btn-primary:disabled {
 }
 
 .gallery {
+  min-width: 0;
+  max-width: 100%;
   background: #000;
 }
 
@@ -3028,12 +3066,8 @@ button.btn-primary:disabled {
     justify-content: space-between;
   }
 
-  body:has(.quote-dock) {
-    padding-bottom: calc(9.6rem + env(safe-area-inset-bottom, 0px));
-  }
-
   .quote-dock {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;

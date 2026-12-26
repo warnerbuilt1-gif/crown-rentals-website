@@ -4,7 +4,7 @@ import PhoneLink, { TextPhotoLink } from './PhoneLink'
 
 export default function MobileCallBar() {
   const router = useRouter()
-  const onBook = router.pathname.startsWith('/book')
+  const onBook = router.pathname.startsWith('/book') || router.pathname.startsWith('/contact')
 
   return (
     <div className={`mobile-call-bar${onBook ? ' is-book' : ''}`} aria-label="Quick contact actions">

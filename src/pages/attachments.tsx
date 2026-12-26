@@ -28,8 +28,8 @@ export default function Attachments() {
           <div className="section-shell">
             <div className="attach-photo attach-photo-wide">
                 <Image
-                  src="/skid-bucket-job.webp"
-                  alt="Track loader with bucket on the job — Crown Rentals attachments start here"
+                  src="/skid-steer-attachments.jpg"
+                  alt="Skid steer bucket, forks, grapple, auger, trencher, and breaker"
                   width={1600}
                   height={900}
                 />
