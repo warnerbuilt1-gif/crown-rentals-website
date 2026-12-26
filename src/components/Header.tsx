@@ -67,7 +67,7 @@ export default function Header() {
         <Link href="/" className="header-brand" aria-label={`${SITE_NAME} ${SITE_SLOGAN} ${SITE_CREDENTIAL}`}>
           <Image src="/crown-mark.webp" alt="" width={110} height={99} className="header-mark" priority />
           <span className="header-brand-copy">
-            <span className="header-wordmark metal-text">{SITE_NAME}</span>
+            <span className="header-wordmark">{SITE_NAME}</span>
             <span className="header-slogan">{SITE_SLOGAN}</span>
             <span className="header-credential">{SITE_CREDENTIAL}</span>
           </span>

@@ -25,7 +25,7 @@ export default function Contact() {
 
         <section className="contact-panel contact-panel-wide">
           <p className="kicker">Direct line</p>
-          <a href={SITE_PHONE_TEL_URI} className="contact-phone metal-text">
+          <a href={SITE_PHONE_TEL_URI} className="contact-phone">
             {SITE_PHONE_DISPLAY}
           </a>
           <p>{SITE_ADDRESS} · {SITE_HOURS}</p>

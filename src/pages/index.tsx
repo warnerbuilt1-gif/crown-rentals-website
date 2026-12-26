@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Seo from '../components/Seo'
 import HomeHeader from '../components/HomeHeader'
 import HomeFooter from '../components/HomeFooter'
@@ -29,15 +30,27 @@ export default function Home() {
       <HomeHeader />
       <main id="main">
         <section className="hero home-hero" aria-labelledby="hero-heading">
-          <h1 id="hero-heading" className="hero-title metal-text">
-            Heavy Equipment Rental in Anaconda, MT
-          </h1>
-          <p className="hero-lead">
-            Cat skid steers, mini excavators, boom lifts, compaction, and concrete finishing tools. Direct from Neal Warner&apos;s yard—no broker fees, no sales tax.
-          </p>
-          <div className="hero-actions">
-            <ReserveButton className="btn-primary">Check Availability</ReserveButton>
-            <PhoneLink className="btn-secondary">{`Call or Text ${SITE_PHONE_DISPLAY}`}</PhoneLink>
+          <div className="home-hero-copy">
+            <h1 id="hero-heading" className="hero-title">
+              Heavy equipment rental in Anaconda, MT
+            </h1>
+            <p className="hero-lead">
+              Cat skid steers, mini excavators, boom lifts, compaction, and concrete finishing tools. Direct from Neal Warner&apos;s yard—no broker fees, no sales tax.
+            </p>
+            <div className="hero-actions">
+              <ReserveButton className="btn-primary">Check availability</ReserveButton>
+              <PhoneLink className="btn-secondary">{`Call or text ${SITE_PHONE_DISPLAY}`}</PhoneLink>
+            </div>
+          </div>
+          <div className="home-hero-visual">
+            <Image
+              src="/skid-steer-cat.jpg"
+              alt="Caterpillar 242D3 skid steer loader"
+              fill
+              sizes="(max-width: 979px) 100vw, 36rem"
+              priority
+              style={{ objectFit: 'contain', objectPosition: 'center' }}
+            />
           </div>
           <ul className="home-trust-strip" aria-label="Yard details">
             <li>2121 Garfield St, Anaconda</li>
@@ -50,7 +63,7 @@ export default function Home() {
         <section className="section" id="fleet" aria-labelledby="fleet-heading">
           <div className="section-shell">
             <div className="section-head">
-              <h2 id="fleet-heading" className="section-title">The Fleet</h2>
+              <h2 id="fleet-heading" className="section-title">The fleet</h2>
               <p className="section-intro">
                 All rates are tax-free. Security deposits are refundable card holds released after inspection.
               </p>
@@ -62,7 +75,7 @@ export default function Home() {
         <section className="section" id="attachments" aria-labelledby="attach-heading">
           <div className="section-shell">
             <div className="section-head">
-              <h2 id="attach-heading" className="section-title">Skid Steer Attachments</h2>
+              <h2 id="attach-heading" className="section-title">Skid steer attachments</h2>
             </div>
             <div className="home-attach-grid">
               {HOME_ATTACHMENTS.map((item) => (
@@ -82,33 +95,33 @@ export default function Home() {
         <section className="section" id="how-it-works" aria-labelledby="how-heading">
           <div className="section-shell">
             <div className="section-head">
-              <h2 id="how-heading" className="section-title">How It Works</h2>
+              <h2 id="how-heading" className="section-title">How it works</h2>
             </div>
             <div className="steps home-steps">
               <article className="step">
-                <h3>Pick Equipment & Dates</h3>
+                <h3>Pick equipment and dates</h3>
                 <p>Select your machines and attachments on the calendar for an instant quote.</p>
               </article>
               <article className="step">
-                <h3>Confirm & Hold</h3>
+                <h3>Confirm and hold</h3>
                 <p>Submit your request online (no account needed). Neal confirms availability and sends a Stripe deposit link.</p>
               </article>
               <article className="step">
-                <h3>Pickup or Delivery</h3>
+                <h3>Pickup or delivery</h3>
                 <p>Free load-out at 2121 Garfield St, or $95 delivery to Anaconda, Butte, and Philipsburg.</p>
               </article>
             </div>
             <div className="home-policy-bar">
               <article>
-                <h3>Hold Window</h3>
+                <h3>Hold window</h3>
                 <p>2-hour hold on request; free cancel up to 24 hrs prior.</p>
               </article>
               <article>
-                <h3>Late Cancel</h3>
+                <h3>Late cancel</h3>
                 <p>Inside 24 hrs may incur 1-day charge.</p>
               </article>
               <article>
-                <h3>Deposit & ID</h3>
+                <h3>Deposit and ID</h3>
                 <p>Valid ID + contract at pickup; business ID for contractors.</p>
               </article>
             </div>

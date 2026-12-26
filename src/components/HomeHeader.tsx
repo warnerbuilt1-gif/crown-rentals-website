@@ -8,7 +8,7 @@ import { SITE_NAME } from '../config/site'
 const navItems = [
   { href: '/equipment', label: 'Equipment' },
   { href: '/attachments', label: 'Attachments' },
-  { href: '/#how-it-works', label: 'How It Works' },
+  { href: '/#how-it-works', label: 'How it works' },
   { href: '/contractors', label: 'Contractors' },
 ]
 
@@ -51,7 +51,7 @@ export default function HomeHeader() {
       <div className="header-bar home-header-bar">
         <Link href="/" className="header-brand" aria-label={SITE_NAME}>
           <Image src="/crown-mark.webp" alt="" width={110} height={99} className="header-mark" priority />
-          <span className="header-wordmark metal-text">{SITE_NAME}</span>
+          <span className="header-wordmark">{SITE_NAME}</span>
         </Link>
 
         <nav className="header-nav home-header-nav" aria-label="Primary">

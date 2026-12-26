@@ -46,7 +46,7 @@ function matchesFilter(item: (typeof FLEET)[number], filter: FilterId) {
 
 function FleetStatus({ slug }: { slug: string }) {
   const label = useAvailabilityLabel(slug)
-  const text = !label || label === 'Call for dates' ? 'Call to Confirm' : 'Available'
+  const text = !label || label === 'Call for dates' ? 'Call to confirm' : 'Available'
   return <span className="badge badge-status">{text}</span>
 }
 

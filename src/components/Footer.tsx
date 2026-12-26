@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-cta">
         <p className="kicker">Ready to rent</p>
-        <h2 className="footer-title metal-text">{SITE_SLOGAN}</h2>
+        <h2 className="footer-title">{SITE_SLOGAN}</h2>
         <p className="footer-copy">
           Call or text Neal with the job, the dates, and the machine.
         </p>

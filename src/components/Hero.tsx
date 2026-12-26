@@ -19,7 +19,7 @@ export default function Hero() {
           className="hero-logo"
         />
       </div>
-      <h1 id="hero-heading" className="hero-title metal-text">
+      <h1 id="hero-heading" className="hero-title">
         Equipment rental in Anaconda, MT
       </h1>
       <p className="hero-lead">
