@@ -41,7 +41,7 @@ export const EQUIPMENT_CATEGORIES = [
   { id: 'landscaping', label: 'Landscaping', blurb: 'Skid steer and plate, with rake, cutter, and sweeper.' },
   { id: 'concrete', label: 'Concrete', blurb: 'Power trowel, saw, and the finish kit.' },
   { id: 'hand-tools', label: 'Hand tools', blurb: 'Texas fresno with a bull float, knee boards, and hand floats.' },
-  { id: 'trailers', label: 'Trailers', blurb: "24' tilt deck, 18' dump trailer, and 16' flatbed with ramps." },
+  { id: 'trailers', label: 'Trailers', blurb: "24' tilt deck, 18' dump trailer, and Snake River side-by-side trailer." },
 ] as const
 
 export const FILTER_TAGS = EQUIPMENT_CATEGORIES
@@ -77,11 +77,11 @@ export const RENTAL_POLICIES = [
   },
   {
     title: 'Deposit and ID',
-    copy: 'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Homeowners can add insurance for a small fee. Deposit releases after the machine is walked back in.',
+    copy: 'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Rental insurance for homeowners is available. Deposit releases after the machine is walked back in.',
   },
   {
     title: 'Hauling',
-    copy: 'Minimum 3/4-ton truck (2500/250/2500HD) required to haul heavy machines. 14,000 lb GVWR trailer minimum, 2-5/16 in. ball or pintle hitch (match trailer coupler), and working electric brake controller with 7-way plug required.',
+    copy: 'Tow vehicle must be at least 3/4-ton (2500/250/2500HD). Nothing below 3/4-ton. For heavy machines: 14,000 lb GVWR trailer minimum, 2-5/16 in. ball or pintle hitch (match trailer coupler), and working electric brake controller with 7-way plug required.',
   },
   {
     title: 'Fuel',
@@ -93,11 +93,11 @@ export const RENTAL_POLICIES = [
   },
   {
     title: 'Hour meter',
-    copy: '10 hours per day included, 40 hours per week included. Overage billed prorated at 1/8 of the daily rate per extra hour.',
+    copy: '8 hours per day included, 40 hours per week included. Overage billed prorated at 1/8 of the daily rate per extra hour.',
   },
   {
     title: 'Insurance',
-    copy: 'Homeowners can add insurance for a small fee. Contractors and commercial accounts need a COI with $1,000,000 general liability plus rented/leased equipment coverage naming Crown Rentals LLC as Additional Insured and Loss Payee.',
+    copy: 'Rental insurance for homeowners is available. Contractors and commercial accounts need a COI with $1,000,000 general liability plus rented/leased equipment coverage naming Crown Rentals LLC as Additional Insured and Loss Payee.',
   },
 ] as const
 
@@ -159,7 +159,7 @@ export const FLEET = [
     dailyRate: 500,
     weeklyRate: 1500,
     fourWeekRate: 4000,
-    deposit: null,
+    deposit: 500,
     summary: 'Caterpillar 305.5E · 44.1 hp · 11,958 lb · 12 ft 8 in dig depth',
     details:
       'Caterpillar 305.5E. Net power 44.1 hp. Operating weight 11,958 lb. Maximum reach 19 ft 9 in. Maximum dig depth 12 ft 8 in. Thumb and coupler.',
@@ -428,7 +428,7 @@ export const FLEET = [
   },
   {
     slug: 'flatbed-16',
-    name: "16' Flatbed Trailer",
+    name: 'Snake River side-by-side trailer',
     kicker: 'Trailer',
     category: 'trailer',
     groups: ['trailers'],
@@ -437,21 +437,19 @@ export const FLEET = [
     dailyRate: null,
     weeklyRate: null,
     deposit: null,
-    summary: "16' flatbed trailer with ramps, not a tilt deck.",
-    details: "16' flatbed trailer with loading ramps. Not a tilt deck. Axles: [PLACEHOLDER]. Brakes: [PLACEHOLDER]. Hitch: [PLACEHOLDER]. Plug: [PLACEHOLDER]. Tow vehicle: [PLACEHOLDER].",
+    summary: 'Snake River side-by-side trailer with rear loading ramps.',
+    details:
+      'Snake River side-by-side trailer for hauling a side-by-side or UTV. Rear ramps for loading. Call or text for day rate, week rate, deposit, and towing requirements.',
     specs: [
-      { label: 'Deck', value: "16' flatbed" },
-      { label: 'Loading', value: 'Ramps, not tilt' },
-      { label: 'Axles', value: '[PLACEHOLDER]' },
-      { label: 'Brakes', value: '[PLACEHOLDER]' },
-      { label: 'Hitch', value: '[PLACEHOLDER]' },
-      { label: 'Towing', value: '[PLACEHOLDER]' },
+      { label: 'Brand', value: 'Snake River' },
+      { label: 'Use', value: 'Side-by-side and UTV hauling' },
+      { label: 'Loading', value: 'Rear ramps' },
     ],
     image: '/flatbed-16-ramps.jpg',
     gallery: ['/flatbed-16-ramps.jpg'],
     imagePosition: 'center center',
     fit: 'contain',
-    alt: "16' flatbed trailer with loading ramps",
+    alt: 'Snake River side-by-side trailer with rear loading ramps',
   },
   {
     slug: 'lawn-vacuum',
@@ -461,9 +459,9 @@ export const FLEET = [
     groups: ['landscaping'],
     featured: false,
     status: 'Available now',
-    dailyRate: null,
-    weeklyRate: null,
-    deposit: null,
+    dailyRate: 110,
+    weeklyRate: 385,
+    deposit: 250,
     summary:
       'Tow-behind hard-top lawn vacuum for fast leaf, pine needle, and grass cleanup on big yards and acreage. Powered by a 212cc Predator gas engine with a 32 cu. ft. tilt-back dump hopper so you make fewer trips.',
     details:
@@ -618,7 +616,7 @@ export const HOME_FAQS = [
   {
     question: 'What can I rent right now?',
     answer:
-      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, a 24\' tilt deck trailer, an 18\' dump trailer, a 16\' flatbed with ramps, and concrete tools: Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call or text Neal to confirm availability for your dates.',
+      'The current fleet is the skid steer, a Cat 305.5E mini excavator, a Genie Z-34/22 boom lift, an MQ RAMMAX trench roller, a Third Coast plate, a 24\' tilt deck trailer, an 18\' dump trailer, a Snake River side-by-side trailer, and concrete tools: Third Coast trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw. Call or text Neal to confirm availability for your dates.',
   },
   {
     question: 'Do attachments come with the skid steer?',
@@ -633,7 +631,7 @@ export const HOME_FAQS = [
   {
     question: 'What do I need to rent?',
     answer:
-      'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Homeowners can add insurance for a small fee.',
+      'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Rental insurance for homeowners is available.',
   },
   {
     question: 'Can I cancel after I request a machine?',
@@ -643,7 +641,7 @@ export const HOME_FAQS = [
   {
     question: 'What does a day rate include?',
     answer:
-      `The price on each card is the rental rate. There is no sales tax. A week bills as ${SITE_WEEKLY_DAYS} days. The deposit is a separate card hold. ${SITE_DELIVERY_LINE} Attachments are reserved with the skid steer. The standard bucket is included. Other attachments have their own day rate.`,
+      `The price on each card is the rental rate. There is no sales tax. A day is 8 hours on the meter. A week bills as ${SITE_WEEKLY_DAYS} days. The deposit is a separate card hold. ${SITE_DELIVERY_LINE} Attachments are reserved with the skid steer. The standard bucket is included. Other attachments have their own day rate.`,
   },
   {
     question: 'Do you rent concrete finishing tools?',
@@ -772,7 +770,7 @@ export const CONTRACT_TERMS = [
   'This request is not a lock until Neal confirms the window, rate, and deposit.',
   'A 2-hour hold starts when the request is sent. Cancel free up to 24 hours before start.',
   'Inside 24 hours, one day of the quoted rate may apply if the window cannot be refilled.',
-  'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Homeowners can add insurance for a small fee.',
+  'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Rental insurance for homeowners is available.',
   SITE_DELIVERY_LINE,
 ] as const
 
