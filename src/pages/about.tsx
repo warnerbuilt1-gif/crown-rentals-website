@@ -1,7 +1,7 @@
 import Seo from '../components/Seo'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import ReserveButton from '../components/ReserveButton'
+import Link from 'next/link'
 import ServiceMap from '../components/ServiceMap'
 import Reveal from '../components/Reveal'
 import { SITE_ADDRESS, SITE_CITY, SITE_HOURS, SITE_NAME, SITE_OWNER, SITE_REGION, SITE_TAGLINE } from '../config/site'
@@ -56,7 +56,7 @@ export default function About() {
               </p>
               <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
               <p>Member of the American Rental Association (ARA).</p>
-              <ReserveButton>Talk to the yard</ReserveButton>
+              <Link href="/book/" className="btn-primary">Reserve dates</Link>
             </div>
           </Reveal>
         </section>

@@ -8,7 +8,7 @@ type PhoneLinkProps = {
 export default function PhoneLink({ className, children }: PhoneLinkProps) {
   return (
     <a href={SITE_PHONE_TEL_URI} className={className}>
-      {children ?? `Call ${SITE_PHONE_DISPLAY}`}
+      {children ?? `Call or text ${SITE_PHONE_DISPLAY}`}
     </a>
   )
 }

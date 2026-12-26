@@ -7,6 +7,8 @@ import { useAvailabilityLabel } from '../lib/booking'
 import Reveal from './Reveal'
 import SpecList from './SpecList'
 import PriceBlock from './PriceBlock'
+import MachinePolicies from './MachinePolicies'
+import { CTA_PRIMARY, CTA_SECONDARY } from '../config/catalog'
 
 type FilterId = (typeof FILTER_TAGS)[number]['id']
 type ViewMode = 'grid' | 'list'
@@ -115,6 +117,7 @@ export default function EquipmentBrowse({ headingId, category }: { headingId?: s
                     compact
                   />
                   <SpecList specs={item.specs} limit={4} />
+                  <MachinePolicies compact />
                   {item.specs.length > 4 ? (
                     <Link className="spec-more" href={`/equipment/#${item.slug}`}>
                       Full specifications
@@ -122,10 +125,10 @@ export default function EquipmentBrowse({ headingId, category }: { headingId?: s
                   ) : null}
                   <div className="equip-card-actions">
                     <Link className="btn-primary" href={`/book/?item=${item.slug}`}>
-                      Book dates
+                      {CTA_PRIMARY}
                     </Link>
                     <a className="btn-secondary" href={SITE_PHONE_TEL_URI}>
-                      Call or text
+                      {CTA_SECONDARY}
                     </a>
                   </div>
                 </div>

@@ -12,6 +12,7 @@ import JobSelector from '../components/JobSelector'
 import CategoryStrip from '../components/CategoryStrip'
 import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
 import MissingItemBox from '../components/MissingItemBox'
+import TextPhotoHelper from '../components/TextPhotoHelper'
 import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, SITE_SERVICE_AREA, attachmentRateLabel, machineInCategory } from '../config/site'
 
 export default function Home() {
@@ -63,6 +64,7 @@ export default function Home() {
             <Link href="/book/" className="fleet-link">
               Open the full calendar
             </Link>
+            <TextPhotoHelper />
           </div>
         </section>
 
@@ -118,6 +120,7 @@ export default function Home() {
                   <Link href="/attachments" className="fleet-link">
                     Full attachment list
                   </Link>
+                  <TextPhotoHelper />
                 </div>
               </div>
             </Reveal>

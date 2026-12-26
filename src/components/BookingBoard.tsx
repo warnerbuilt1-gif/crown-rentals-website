@@ -12,6 +12,7 @@ import {
   attachmentRateLabel,
   formatUsd,
 } from '../config/site'
+import { fleetPriceLine } from '../config/catalog'
 import { buildQuote, rangeHasHold, rentalDays, todayISO } from '../lib/booking'
 import { buildInquiryText, mailInquiryHref } from './InquiryButtons'
 import BookingCalendar from './BookingCalendar'
@@ -125,11 +126,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
                 />
                 <strong>{item.name}</strong>
                 <span>
-                  {item.dailyRate == null
-                    ? 'Call for rate'
-                    : 'weeklyRate' in item && item.weeklyRate != null
-                      ? `${formatUsd(item.dailyRate)} / day · ${formatUsd(item.weeklyRate)} / week`
-                      : `${formatUsd(item.dailyRate)} / day · ${formatUsd(item.dailyRate * SITE_WEEKLY_DAYS)} / week`}
+                  {fleetPriceLine(item)}
                 </span>
               </label>
             ))}

@@ -12,7 +12,7 @@ export default function Footer() {
           Call Neal with the job, the dates, and the machine. We will kit the rental and get you on the lot.
         </p>
         <div className="hero-actions">
-          <Link href="/book" className="btn-primary">Book dates</Link>
+          <Link href="/book" className="btn-primary">Reserve dates</Link>
           <PhoneLink className="btn-secondary" />
         </div>
       </div>

@@ -3,7 +3,6 @@ import Image from 'next/image'
 import { useRouter } from 'next/router'
 import { useEffect, useId, useRef, useState } from 'react'
 import PhoneLink, { TextPhotoLink } from './PhoneLink'
-import ReserveButton from './ReserveButton'
 import { SITE_CREDENTIAL, SITE_NAME, SITE_PHONE_DISPLAY, SITE_SLOGAN } from '../config/site'
 
 const navItems = [
@@ -85,9 +84,12 @@ export default function Header() {
               {item.label}
             </Link>
           ))}
-          <ReserveButton className={`nav-link nav-link-accent${router.pathname.startsWith('/contact') || router.pathname.startsWith('/book') ? ' is-active' : ''}`}>
-            Reserve
-          </ReserveButton>
+          <Link
+            href="/book"
+            className={`nav-link nav-link-accent${router.pathname.startsWith('/contact') || router.pathname.startsWith('/book') ? ' is-active' : ''}`}
+          >
+            Reserve dates
+          </Link>
         </nav>
 
         <div className="header-tools">

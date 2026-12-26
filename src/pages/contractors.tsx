@@ -3,8 +3,7 @@ import Seo from '../components/Seo'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
-import { mailInquiryHref } from '../components/InquiryButtons'
-import { SITE_EMAIL, SITE_NAME, SITE_PHONE_TEL_URI, SITE_SMS_URI } from '../config/site'
+import { SITE_NAME, SITE_PHONE_TEL_URI, SITE_SMS_URI } from '../config/site'
 
 const BENEFITS = [
   'Priority scheduling',
@@ -43,7 +42,7 @@ export default function Contractors() {
     ]
       .filter(Boolean)
       .join('\n')
-    window.location.href = mailInquiryHref(`Contractor account — ${company.trim()}`, body)
+    window.location.href = `${SITE_SMS_URI}?body=${encodeURIComponent(body)}`
     setSent(true)
   }
 
@@ -155,9 +154,9 @@ export default function Contractors() {
               </ul>
             ) : null}
             {sent ? (
-              <p className="modal-confirm" role="status">Request opened in email to {SITE_EMAIL}.</p>
+              <p className="modal-confirm" role="status">Request opened in a text to (406) 595-4472.</p>
             ) : (
-              <p className="contact-note">Send opens an email to {SITE_EMAIL}.</p>
+              <p className="contact-note">Send opens a text to (406) 595-4472 with the account details.</p>
             )}
             <button type="submit" className="contact-submit">Send request</button>
           </form>

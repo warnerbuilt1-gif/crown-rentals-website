@@ -4,6 +4,8 @@ import { useRouter } from 'next/router'
 import ProductGallery from './ProductGallery'
 import PriceBlock from './PriceBlock'
 import SpecList from './SpecList'
+import MachinePolicies from './MachinePolicies'
+import { CTA_PRIMARY, CTA_SECONDARY } from '../config/catalog'
 import { ATTACHMENTS, EQUIPMENT_CATEGORIES, FLEET, SITE_PHONE_TEL_URI, categoryFromLocation, machineGoodFor, machineInCategory, machineKeySpecs } from '../config/site'
 import { useAvailabilityLabel } from '../lib/booking'
 
@@ -47,10 +49,10 @@ export default function EquipmentDetails({ category, slug, hideDelivery = false 
             />
             <div className="hero-actions equip-detail-actions">
               <Link href={`/book/?item=${machine.slug}`} className="btn-primary">
-                Book dates
+                {CTA_PRIMARY}
               </Link>
               <a href={SITE_PHONE_TEL_URI} className="btn-secondary">
-                Call or text
+                {CTA_SECONDARY}
               </a>
             </div>
             {machineGoodFor(machine.slug).length > 0 ? (
@@ -78,6 +80,7 @@ export default function EquipmentDetails({ category, slug, hideDelivery = false 
                   : machine.specs
               }
             />
+            <MachinePolicies />
           </div>
         </article>
       ))}

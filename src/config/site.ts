@@ -78,6 +78,26 @@ export const RENTAL_POLICIES = [
     title: 'Deposit and ID',
     copy: 'Bring a valid ID. Contractors and businesses also bring a copy of their business ID. Everyone signs a rental contract at pickup. Homeowners can add insurance for a small fee. Deposit releases after the machine is walked back in.',
   },
+  {
+    title: 'Hauling',
+    copy: 'Minimum 3/4-ton truck (2500/250/2500HD) required to haul machines. Trailer GVWR: [PLACEHOLDER]. Hitch/coupler: [PLACEHOLDER]. Brake controller: [PLACEHOLDER].',
+  },
+  {
+    title: 'Fuel',
+    copy: 'Machines go out full of fuel and must return full. Otherwise, the renter is charged the fuel difference and additional fees may apply.',
+  },
+  {
+    title: 'Cleaning',
+    copy: 'Machines must return as clean as they left, or a separate $150 cleaning surcharge applies.',
+  },
+  {
+    title: 'Hour meter',
+    copy: '10 hours per day included. Weekly hour allowance: [PLACEHOLDER]. Overage rate: [PLACEHOLDER].',
+  },
+  {
+    title: 'Insurance',
+    copy: 'Homeowners can add insurance for a small fee. Homeowner waiver fee: [PLACEHOLDER]. Deductible: [PLACEHOLDER]. Exclusions: [PLACEHOLDER]. Commercial COI coverage limits: [PLACEHOLDER]. Loss-payee wording: [PLACEHOLDER].',
+  },
 ] as const
 
 export const YARD_NOTES = [
@@ -747,12 +767,20 @@ export function rentalJsonLd() {
           : {
               priceCurrency: 'USD',
               price: item.dailyRate,
-              priceSpecification: {
-                '@type': 'UnitPriceSpecification',
-                price: item.dailyRate,
-                priceCurrency: 'USD',
-                unitText: 'DAY',
-              },
+              priceSpecification: [
+                {
+                  '@type': 'UnitPriceSpecification',
+                  price: item.dailyRate,
+                  priceCurrency: 'USD',
+                  unitText: 'DAY',
+                },
+                {
+                  '@type': 'UnitPriceSpecification',
+                  price: 'weeklyRate' in item && item.weeklyRate != null ? item.weeklyRate : item.dailyRate * SITE_WEEKLY_DAYS,
+                  priceCurrency: 'USD',
+                  unitText: 'WEEK',
+                },
+              ],
             }),
         itemOffered: {
           '@type': 'Product',

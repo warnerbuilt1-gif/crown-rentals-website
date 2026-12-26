@@ -1,3 +1,4 @@
+import { fleetFourWeekRate, fleetWeekRate } from '../config/catalog'
 import { SITE_DELIVERY_LINE, SITE_WEEKLY_DAYS, formatUsd } from '../config/site'
 
 type PriceBlockProps = {
@@ -32,7 +33,8 @@ export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRat
     )
   }
 
-  const week = weeklyRate ?? dailyRate * SITE_WEEKLY_DAYS
+  const week = fleetWeekRate({ dailyRate, weeklyRate }) ?? dailyRate * SITE_WEEKLY_DAYS
+  const resolvedFourWeek = fleetFourWeekRate({ dailyRate, weeklyRate, fourWeekRate })
 
   return (
     <div className={`price-block${compact ? ' is-compact' : ''}`}>
@@ -45,10 +47,10 @@ export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRat
           <span>Week</span>
           <strong>{formatUsd(week)} · {SITE_WEEKLY_DAYS} days</strong>
         </li>
-        {fourWeekRate != null ? (
+        {resolvedFourWeek != null ? (
           <li>
             <span>4 weeks</span>
-            <strong>{formatUsd(fourWeekRate)}</strong>
+            <strong>{formatUsd(resolvedFourWeek)}</strong>
           </li>
         ) : null}
         <li>

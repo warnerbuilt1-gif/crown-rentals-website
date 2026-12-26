@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import PhoneLink from './PhoneLink'
-import ReserveButton from './ReserveButton'
+import { CTA_PRIMARY, CTA_SECONDARY } from '../config/catalog'
 import { SITE_CITY, SITE_OWNER, SITE_SLOGAN, SITE_TAGLINE } from '../config/site'
 
 export default function Hero() {
@@ -28,10 +28,9 @@ export default function Hero() {
       </p>
       <div className="hero-actions">
         <Link href="/book" className="btn-primary">
-          Book dates
+          {CTA_PRIMARY}
         </Link>
-        <ReserveButton className="btn-secondary" />
-        <PhoneLink className="btn-secondary" />
+        <PhoneLink className="btn-secondary">{CTA_SECONDARY}</PhoneLink>
       </div>
       <p className="hero-note">Skid steer · Mini excavator · Genie Z-34/22 · Compaction · Concrete tools</p>
     </section>

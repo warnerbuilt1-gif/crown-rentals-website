@@ -4,9 +4,9 @@ import PhoneLink from './PhoneLink'
 export default function MobileCallBar() {
   return (
     <div className="mobile-call-bar" aria-label="Quick contact actions">
-      <PhoneLink className="mobile-call-bar-btn mobile-call-bar-btn-call">Call</PhoneLink>
+      <PhoneLink className="mobile-call-bar-btn mobile-call-bar-btn-call">Call or text</PhoneLink>
       <Link href="/book" className="mobile-call-bar-btn mobile-call-bar-btn-reserve">
-        Book
+        Reserve dates
       </Link>
     </div>
   )

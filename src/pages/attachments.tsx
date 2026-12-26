@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import ReserveButton from '../components/ReserveButton'
+import TextPhotoHelper from '../components/TextPhotoHelper'
 import { ATTACHMENTS, SITE_NAME, attachmentRateLabel } from '../config/site'
 
 export default function Attachments() {
@@ -45,9 +45,10 @@ export default function Attachments() {
               ))}
             </div>
             <div className="hero-actions page-actions">
-              <ReserveButton slug="skid-steer">Reserve with attachments</ReserveButton>
+              <Link href="/book/?item=skid-steer" className="btn-primary">Reserve dates</Link>
               <Link href="/equipment" className="btn-secondary">See the skid steer</Link>
             </div>
+            <TextPhotoHelper />
           </div>
         </section>
       </main>

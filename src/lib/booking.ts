@@ -56,7 +56,7 @@ export function availabilityLabel(slug: string) {
   const start = todayISO()
   for (let index = 0; index < 10; index += 1) {
     if (!isHeld(slug, addDays(start, index))) {
-      if (index === 0) return 'Call to confirm availability'
+      if (index === 0) return 'Open today'
       if (index < 3) return 'Open this week'
       return `Open ${addDays(start, index).slice(5)}`
     }
@@ -107,7 +107,8 @@ function itemRental(item: FleetItem, days: number, weeks: number, rest: number) 
   ) {
     return bestRateCombination(days, item.dailyRate, item.weeklyRate, item.fourWeekRate)
   }
-  return weeks * item.dailyRate * SITE_WEEKLY_DAYS + rest * item.dailyRate
+  const weekly = 'weeklyRate' in item && item.weeklyRate != null ? item.weeklyRate : item.dailyRate * SITE_WEEKLY_DAYS
+  return weeks * weekly + rest * item.dailyRate
 }
 
 export function buildQuote(items: FleetItem[], days: number, delivery: boolean): QuoteResult {
@@ -129,7 +130,7 @@ export function buildQuote(items: FleetItem[], days: number, delivery: boolean):
       label: 'Rental',
       value: callItems.length === 0 ? formatUsd(rental) : rental === 0 ? 'Call for rate' : `${formatUsd(rental)} plus ${callNames} (call for rate)`,
     },
-    { label: 'Delivery', value: SITE_DELIVERY_LINE },
+    { label: 'Delivery', value: delivery ? SITE_DELIVERY_LINE : 'Yard pickup free' },
     {
       label: 'Deposit hold',
       value: depositKnown ? formatUsd(deposit) : deposit === 0 ? 'Call for deposit' : `${formatUsd(deposit)} plus call for ${callNames}`,
