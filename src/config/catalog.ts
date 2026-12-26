@@ -11,15 +11,15 @@ export const CTA_SECONDARY = `Call or text ${SITE_PHONE_DISPLAY}`
 export const CTA_PHOTO = 'Text a photo'
 
 export const HAULING_POLICY =
-  'Minimum 3/4-ton truck (2500/250/2500HD) required to haul machines. Trailer GVWR: [PLACEHOLDER]. Hitch/coupler: [PLACEHOLDER]. Brake controller: [PLACEHOLDER].'
+  'Minimum 3/4-ton truck (2500/250/2500HD) required to haul heavy machines. 14,000 lb GVWR trailer minimum, 2-5/16 in. ball or pintle hitch (match trailer coupler), and working electric brake controller with 7-way plug required.'
 export const FUEL_POLICY =
   'Machines go out full of fuel and must return full. Otherwise, the renter is charged the fuel difference and additional fees may apply.'
 export const CLEANING_POLICY =
   'Machines must return as clean as they left, or a separate $150 cleaning surcharge applies.'
 export const HOUR_METER_POLICY =
-  '10 hours per day included. Weekly hour allowance: [PLACEHOLDER]. Overage rate: [PLACEHOLDER].'
+  '10 hours per day included, 40 hours per week included. Overage billed prorated at 1/8 of the daily rate per extra hour.'
 export const INSURANCE_POLICY =
-  'Homeowners can add insurance for a small fee. Homeowner waiver fee: [PLACEHOLDER]. Deductible: [PLACEHOLDER]. Exclusions: [PLACEHOLDER]. Commercial COI coverage limits: [PLACEHOLDER]. Loss-payee wording: [PLACEHOLDER].'
+  'Homeowners can add insurance for a small fee. Contractors and commercial accounts need a COI with $1,000,000 general liability plus rented/leased equipment coverage naming Crown Rentals LLC as Additional Insured and Loss Payee.'
 
 export const MACHINE_POLICIES = [
   { title: 'Hauling', copy: HAULING_POLICY },

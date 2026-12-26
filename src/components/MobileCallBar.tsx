@@ -6,6 +6,8 @@ export default function MobileCallBar() {
   const router = useRouter()
   const onBook = router.pathname.startsWith('/book') || router.pathname.startsWith('/contact')
 
+  if (router.pathname === '/') return null
+
   return (
     <div className={`mobile-call-bar${onBook ? ' is-book' : ''}`} aria-label="Quick contact actions">
       <PhoneLink className="mobile-call-bar-btn mobile-call-bar-btn-call">Call or text</PhoneLink>

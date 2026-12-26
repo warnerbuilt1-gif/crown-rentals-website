@@ -1,305 +1,180 @@
 import Seo from '../components/Seo'
-import Image from 'next/image'
-import Link from 'next/link'
-import Header from '../components/Header'
-import Footer from '../components/Footer'
-import Hero from '../components/Hero'
-import EquipmentBrowse from '../components/EquipmentBrowse'
-import ServiceMap from '../components/ServiceMap'
-import TrustPanel from '../components/TrustPanel'
-import Reveal from '../components/Reveal'
-import JobSelector from '../components/JobSelector'
-import PhoneLink, { TextPhotoLink } from '../components/PhoneLink'
-import MissingItemBox from '../components/MissingItemBox'
-import TextPhotoHelper from '../components/TextPhotoHelper'
-import { ATTACHMENTS, FLEET, HOME_FAQS, SERVICE_AREAS, SITE_CITY, SITE_DELIVERY_LINE, SITE_DELIVERY_PAGE_LINE, SITE_HOURS_SHORT, SITE_NAME, SITE_OWNER, attachmentRateLabel, formatUsd, machineInCategory } from '../config/site'
+import HomeHeader from '../components/HomeHeader'
+import HomeFooter from '../components/HomeFooter'
+import HomeFleet from '../components/HomeFleet'
+import FaqList from '../components/FaqList'
+import PhoneLink from '../components/PhoneLink'
+import ReserveButton from '../components/ReserveButton'
+import {
+  ATTACHMENTS,
+  SITE_ADDRESS,
+  SITE_CONSTRUCTION_URL,
+  SITE_DELIVERY_LINE,
+  SITE_HOURS,
+  SITE_NAME,
+  SITE_OWNER,
+  SITE_PHONE_DISPLAY,
+  SITE_WEEKLY_DAYS,
+  formatUsd,
+} from '../config/site'
+
+const HOME_ATTACHMENTS = ATTACHMENTS.slice(0, 8)
+
+const HOME_FAQS = [
+  {
+    question: 'Which machines are on the homepage fleet?',
+    answer:
+      'Cat 242D3, Cat 305.5E, Genie Z-34/22, MQ RAMMAX 1575, Third Coast SP210, Third Coast CT36, Husqvarna FS 400, Texas Fresno & Bull Float, Knee Boards, and Finishing Tools.',
+  },
+  {
+    question: 'Do attachments come with the skid steer?',
+    answer:
+      'The standard bucket is included. Other attachments have their own day and week rates and are reserved with the skid steer.',
+  },
+  {
+    question: 'How do pickup and delivery work?',
+    answer: `Yard pickup is free at ${SITE_ADDRESS}. ${SITE_DELIVERY_LINE} Farther out, call for a quote.`,
+  },
+  {
+    question: 'What truck do I need to haul a machine?',
+    answer:
+      'Minimum 3/4-ton truck (2500/250/2500HD), 14,000 lb GVWR trailer, 2-5/16 in. ball or pintle hitch that matches the coupler, and a working electric brake controller with a 7-way plug.',
+  },
+  {
+    question: 'How many hours are included?',
+    answer:
+      '10 hours per day and 40 hours per week. Extra hours bill prorated at 1/8 of the daily rate.',
+  },
+] as const
 
 export default function Home() {
   return (
-    <>
+    <div className="home-page">
       <Seo
         title={`${SITE_NAME} | Equipment Rental in Anaconda & Butte, MT`}
         description={`Neal Warner rents a skid steer, mini excavator, boom lift, compaction, and concrete tools from Anaconda, MT. ${SITE_DELIVERY_LINE}`}
         path="/"
       />
-      <Header />
+      <HomeHeader />
       <main id="main">
-        <Hero />
+        <section className="hero home-hero" aria-labelledby="hero-heading">
+          <h1 id="hero-heading" className="hero-title metal-text">
+            Heavy Equipment Rental in Anaconda, MT
+          </h1>
+          <p className="hero-lead">
+            Cat skid steers, mini excavators, boom lifts, compaction, and concrete finishing tools. Direct from Neal Warner&apos;s yard—no broker fees, no sales tax.
+          </p>
+          <div className="hero-actions">
+            <ReserveButton className="btn-primary">Check Availability</ReserveButton>
+            <PhoneLink className="btn-secondary">{`Call or Text ${SITE_PHONE_DISPLAY}`}</PhoneLink>
+          </div>
+          <ul className="home-trust-strip" aria-label="Yard details">
+            <li>2121 Garfield St, Anaconda</li>
+            <li>Mon–Sat 7:00 AM–5:30 PM</li>
+            <li>$95 Local Delivery (Anaconda, Butte, Philipsburg)</li>
+            <li>Insured · ARA Member</li>
+          </ul>
+        </section>
 
-        <section className="home-fleet" aria-label="The fleet">
+        <section className="section" id="fleet" aria-labelledby="fleet-heading">
           <div className="section-shell">
-            <div className="home-fleet-grid">
-              {FLEET.slice(0, 3).map((item) => (
-                <article className="home-fleet-card" key={item.slug}>
-                  <Link href={`/equipment/${item.groups[0]}/${item.slug}/`} className="home-fleet-media">
-                    <Image
-                      src={item.image}
-                      alt={item.alt}
-                      width={640}
-                      height={400}
-                      sizes="(max-width: 800px) 100vw, 33vw"
-                    />
-                  </Link>
-                  <div className="home-fleet-copy">
-                    <h3>
-                      <Link href={`/equipment/${item.groups[0]}/${item.slug}/`}>{item.name}</Link>
-                    </h3>
-                    <p className="equip-price">
-                      <strong>{item.dailyRate == null ? 'Call for rate' : formatUsd(item.dailyRate)}</strong>
-                      {item.dailyRate == null ? null : <span> / day</span>}
-                    </p>
-                    <Link className="btn-primary" href={`/book/?item=${item.slug}`}>
-                      Book dates
-                    </Link>
-                  </div>
-                </article>
+            <div className="section-head">
+              <h2 id="fleet-heading" className="section-title">The Fleet</h2>
+              <p className="section-intro">
+                All rates are tax-free. Security deposits are refundable card holds released after inspection.
+              </p>
+            </div>
+            <HomeFleet />
+          </div>
+        </section>
+
+        <section className="section" id="attachments" aria-labelledby="attach-heading">
+          <div className="section-shell">
+            <div className="section-head">
+              <h2 id="attach-heading" className="section-title">Skid Steer Attachments</h2>
+            </div>
+            <div className="home-attach-grid">
+              {HOME_ATTACHMENTS.map((item) => (
+                <div className="home-attach-row" key={item.name}>
+                  <strong>{item.name}</strong>
+                  <span>
+                    {item.dailyRate == null
+                      ? 'Included'
+                      : `${formatUsd(item.dailyRate)}/day · ${formatUsd(item.dailyRate * SITE_WEEKLY_DAYS)}/wk`}
+                  </span>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        <div className="trust-bar" aria-label="Yard details">
-          <div className="trust-item">
-            <span>Location</span>
-            <strong>{SITE_CITY}, MT</strong>
-          </div>
-          <div className="trust-item">
-            <span>Hours</span>
-            <strong>{SITE_HOURS_SHORT}</strong>
-          </div>
-          <div className="trust-item">
-            <span>Operator</span>
-            <strong>{SITE_OWNER}</strong>
-          </div>
-          <div className="trust-item">
-            <span>Pickup</span>
-            <strong>Free at the yard</strong>
-          </div>
-        </div>
-
-        <section className="section" aria-labelledby="job-heading">
+        <section className="section" id="how-it-works" aria-labelledby="how-heading">
           <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">Calendar</p>
-                <h2 id="job-heading" className="section-title">Pick the job and dates</h2>
-                <p className="section-intro">
-                  Tap the job. The calendar opens with the matching machines checked. Pick start and return, then send the request.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <JobSelector />
-            </Reveal>
-            <Link href="/book/" className="fleet-link">
-              Open the full calendar
-            </Link>
-            <TextPhotoHelper />
-          </div>
-        </section>
-
-        <section className="section section-dark" aria-labelledby="fleet-heading">
-          <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">On the lot</p>
-                <h2 id="fleet-heading" className="section-title">The fleet</h2>
-                <p className="section-intro">
-                  Day rate and deposit are on every card.
-                </p>
-                <p className="section-intro">{SITE_DELIVERY_PAGE_LINE}</p>
-              </div>
-            </Reveal>
-            <EquipmentBrowse headingId="fleet-heading" compact />
-          </div>
-        </section>
-
-        <section className="section" aria-labelledby="attach-heading">
-          <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">Skid steer rack</p>
-                <h2 id="attach-heading" className="section-title">Attachments</h2>
-                <p className="section-intro">
-                  Book the skid steer with the attachment for dirt, brush, holes, demo, snow, or finish work.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className="attach-panel">
-                <div className="attach-photo">
-                  <Image
-                    src="/skid-steer-attachments.jpg"
-                    alt="Skid steer bucket, forks, grapple, auger, trencher, and breaker"
-                    width={1400}
-                    height={933}
-                    sizes="(max-width: 800px) 100vw, 50vw"
-                  />
-                </div>
-                <div>
-                  <div className="attach-grid">
-                    {ATTACHMENTS.slice(0, 8).map((item) => (
-                      <div className="attach-chip" key={item.name}>
-                        <strong>{item.name}</strong>
-                        <span>{item.use}</span>
-                        <span className="attach-rate">{attachmentRateLabel(item.dailyRate)}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <Link href="/attachments" className="fleet-link">
-                    Full attachment list
-                  </Link>
-                  <TextPhotoHelper />
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section section-dark" aria-labelledby="concrete-heading">
-          <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">Slab work</p>
-                <h2 id="concrete-heading" className="section-title">Concrete tools</h2>
-                <p className="section-intro">
-                  Power trowel, Texas fresno with a bull float, knee boards, finishing tools, and a concrete saw.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <div className="attach-grid attach-grid-full">
-                {FLEET.filter((item) => machineInCategory(item.groups, 'concrete')).map((item) => (
-                  <Link href={`/book/?item=${item.slug}`} className="attach-chip" key={item.slug}>
-                    <strong>{item.name}</strong>
-                    <span>{item.summary}</span>
-                  </Link>
-                ))}
-              </div>
-            </Reveal>
-            <Link href="/equipment/#power-trowel" className="fleet-link">
-              See concrete tools
-            </Link>
-          </div>
-        </section>
-
-        <section className="section" aria-labelledby="how-heading">
-          <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">How it works</p>
-                <h2 id="how-heading" className="section-title">Book. Pick up. Work.</h2>
-              </div>
-            </Reveal>
-            <div className="steps">
-              <Reveal>
-                <article className="step">
-                  <span>01</span>
-                  <h3>Pick what and when</h3>
-                  <p>Tap the job, check the machines, and mark start and return on the calendar. The quote updates as you pick dates.</p>
-                </article>
-              </Reveal>
-              <Reveal delay={90}>
-                <article className="step">
-                  <span>02</span>
-                  <h3>Send the request</h3>
-                  <p>Guest checkout — name, phone, e-sign. Neal confirms the window, then sends a Stripe deposit link.</p>
-                </article>
-              </Reveal>
-              <Reveal delay={180}>
-                <article className="step">
-                  <span>03</span>
-                  <h3>Pickup or delivery</h3>
-                  <p>Choose morning or afternoon.</p>
-                </article>
-              </Reveal>
+            <div className="section-head">
+              <h2 id="how-heading" className="section-title">How It Works</h2>
+            </div>
+            <div className="steps home-steps">
+              <article className="step">
+                <h3>Pick Equipment & Dates</h3>
+                <p>Select your machines and attachments on the calendar for an instant quote.</p>
+              </article>
+              <article className="step">
+                <h3>Confirm & Hold</h3>
+                <p>Submit your request online (no account needed). Neal confirms availability and sends a Stripe deposit link.</p>
+              </article>
+              <article className="step">
+                <h3>Pickup or Delivery</h3>
+                <p>Free load-out at 2121 Garfield St, or $95 delivery to Anaconda, Butte, and Philipsburg.</p>
+              </article>
+            </div>
+            <div className="home-policy-bar">
+              <article>
+                <h3>Hold Window</h3>
+                <p>2-hour hold on request; free cancel up to 24 hrs prior.</p>
+              </article>
+              <article>
+                <h3>Late Cancel</h3>
+                <p>Inside 24 hrs may incur 1-day charge.</p>
+              </article>
+              <article>
+                <h3>Deposit & ID</h3>
+                <p>Valid ID + contract at pickup; business ID for contractors.</p>
+              </article>
             </div>
           </div>
         </section>
 
-        <section className="section" aria-labelledby="area-heading">
-          <div className="section-shell">
-            <h2 id="area-heading">Equipment rental across Southwest Montana</h2>
-            <p>The yard is in Anaconda.</p>
-            <p>
-              {SERVICE_AREAS.map((area, index) => (
-                <span key={area.slug}>
-                  <Link href={area.path}>{`Equipment rental in ${area.city}, MT`}</Link>
-                  {index < SERVICE_AREAS.length - 1 ? ' · ' : ''}
-                </span>
-              ))}
-            </p>
-          </div>
-        </section>
-
-        <section className="section section-dark" aria-labelledby="map-heading">
-          <div className="section-shell">
-            <Reveal>
-              <ServiceMap />
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section" aria-labelledby="trust-heading">
-          <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">From the valley</p>
-                <h2 id="trust-heading" className="section-title">How the yard works</h2>
-                <p className="section-intro">
-                  Hold the machine for two hours on request. Neal confirms rate, deposit, and pickup before the clock starts.
-                </p>
-              </div>
-            </Reveal>
-            <Reveal delay={80}>
-              <TrustPanel />
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="section section-dark" aria-labelledby="neal-heading">
-          <div className="section-shell">
-            <div className="attach-panel">
-              <div className="section-head">
-                <p className="kicker">Owner</p>
-                <h2 id="neal-heading" className="section-title">Neal Warner, owner and operator</h2>
-                <p className="section-intro">
-                  Neal runs Crown Rentals. He delivers and sets up the machine. Call or text Neal.
-                </p>
-                <p>Years of hands-on heavy equipment experience and jobsite knowledge. When Neal delivers a machine, he walks you through the controls before he leaves.</p>
-                <p>Member of the American Rental Association (ARA).</p>
-                <div className="hero-actions">
-                  <PhoneLink className="btn-secondary" />
-                  <TextPhotoLink className="btn-secondary" />
-                </div>
-              </div>
+        <section className="section" aria-labelledby="neal-heading">
+          <div className="section-shell home-about">
+            <div>
+              <h2 id="neal-heading" className="section-title">Run by {SITE_OWNER}</h2>
+              <p>
+                Crown Rentals operates out of Anaconda with well-maintained Cat, Genie, MQ, and Husqvarna equipment. When Neal drops off a machine, he walks you through the controls before leaving the jobsite.
+              </p>
+              <p>Member of the American Rental Association (ARA).</p>
+              <p>{SITE_HOURS}</p>
             </div>
+            <aside className="home-construction-card">
+              <p>
+                Need the crew instead of the machine? Crown Construction of Montana handles foundations, slabs, waterproofing, and site work out of the same yard.
+              </p>
+              <a className="btn-secondary" href={SITE_CONSTRUCTION_URL}>
+                Get a construction estimate
+              </a>
+            </aside>
           </div>
         </section>
 
-        <section className="section section-dark" aria-labelledby="faq-heading">
+        <section className="section" aria-labelledby="faq-heading">
           <div className="section-shell">
-            <Reveal>
-              <div className="section-head">
-                <p className="kicker">Questions</p>
-                <h2 id="faq-heading" className="section-title">Rental questions</h2>
-              </div>
-            </Reveal>
-            <div className="faq-grid">
-              {HOME_FAQS.map((faq, index) => (
-                <Reveal key={faq.question} delay={index * 60}>
-                  <article className="faq-card">
-                    <h3>{faq.question}</h3>
-                    <p>{faq.answer}</p>
-                  </article>
-                </Reveal>
-              ))}
+            <div className="section-head">
+              <h2 id="faq-heading" className="section-title">FAQ</h2>
             </div>
+            <FaqList items={HOME_FAQS} />
           </div>
         </section>
-        <MissingItemBox />
       </main>
-      <Footer />
-    </>
+      <HomeFooter />
+    </div>
   )
 }

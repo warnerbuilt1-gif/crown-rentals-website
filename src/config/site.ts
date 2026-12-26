@@ -81,7 +81,7 @@ export const RENTAL_POLICIES = [
   },
   {
     title: 'Hauling',
-    copy: 'Minimum 3/4-ton truck (2500/250/2500HD) required to haul machines. Trailer GVWR: [PLACEHOLDER]. Hitch/coupler: [PLACEHOLDER]. Brake controller: [PLACEHOLDER].',
+    copy: 'Minimum 3/4-ton truck (2500/250/2500HD) required to haul heavy machines. 14,000 lb GVWR trailer minimum, 2-5/16 in. ball or pintle hitch (match trailer coupler), and working electric brake controller with 7-way plug required.',
   },
   {
     title: 'Fuel',
@@ -93,11 +93,11 @@ export const RENTAL_POLICIES = [
   },
   {
     title: 'Hour meter',
-    copy: '10 hours per day included. Weekly hour allowance: [PLACEHOLDER]. Overage rate: [PLACEHOLDER].',
+    copy: '10 hours per day included, 40 hours per week included. Overage billed prorated at 1/8 of the daily rate per extra hour.',
   },
   {
     title: 'Insurance',
-    copy: 'Homeowners can add insurance for a small fee. Homeowner waiver fee: [PLACEHOLDER]. Deductible: [PLACEHOLDER]. Exclusions: [PLACEHOLDER]. Commercial COI coverage limits: [PLACEHOLDER]. Loss-payee wording: [PLACEHOLDER].',
+    copy: 'Homeowners can add insurance for a small fee. Contractors and commercial accounts need a COI with $1,000,000 general liability plus rented/leased equipment coverage naming Crown Rentals LLC as Additional Insured and Loss Payee.',
   },
 ] as const
 
