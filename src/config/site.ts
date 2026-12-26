@@ -28,7 +28,7 @@ export const SITE_DELIVERY_PAGE_LINE =
   'Delivery $95 within Anaconda, Butte, and Philipsburg. Yard pickup free. Farther out, call for a quote.'
 export const SITE_WEEKLY_DAYS = 7
 export const SITE_PICKUP_WINDOWS = ['Morning 7:00–11:00', 'Afternoon 12:00–5:30'] as const
-export const SITE_SERVICE_AREA = 'Anaconda · Butte · Deer Lodge · Philipsburg · and nearby Southwest Montana'
+export const SITE_SERVICE_AREA = 'Southwest Montana'
 export const SITE_WHATSAPP_URI = 'https://wa.me/14065954472'
 export const SITE_MAP_EMBED =
   'https://www.openstreetmap.org/export/embed.html?bbox=-113.05%2C46.08%2C-112.85%2C46.18&layer=mapnik&marker=46.1378%2C-112.9882'
@@ -795,7 +795,9 @@ export function machineSeo(slug: string) {
         ? 'Rent finishing tools'
         : label === 'Texas Fresno'
           ? 'Rent a Texas fresno'
-          : `Rent a ${label.toLowerCase()}`
+          : label === "18' Dump Trailer"
+            ? "Rent an 18' dump trailer"
+            : `Rent a ${label.toLowerCase()}`
   return {
     title: `${label} Rental in Anaconda & Butte, MT | ${SITE_NAME}`,
     description: `${rental} in Anaconda and Butte, MT. ${rate}. Week bills as ${SITE_WEEKLY_DAYS} days. ${SITE_DELIVERY_LINE}`,

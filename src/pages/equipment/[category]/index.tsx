@@ -19,7 +19,10 @@ export default function CategoryPage({ category }: Props) {
         : item.id === 'trailers'
           ? `Trailer Rentals in Anaconda, MT | ${SITE_NAME}`
           : `${item.label} Rental in Anaconda, MT | ${SITE_NAME}`
-  const description = `Rent ${item.label.toLowerCase()} equipment in Anaconda, MT. Day and week rates, no sales tax. Call Crown Rentals.`
+  const description =
+    item.id === 'lifts' || item.id === 'hand-tools' || item.id === 'trailers'
+      ? `Rent ${item.label.toLowerCase()} in Anaconda, MT. Day and week rates, no sales tax. Call Crown Rentals.`
+      : `Rent ${item.label.toLowerCase()} equipment in Anaconda, MT. Day and week rates, no sales tax. Call Crown Rentals.`
 
   return (
     <>

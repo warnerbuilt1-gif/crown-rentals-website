@@ -3222,6 +3222,7 @@ button.btn-primary:disabled {
   overflow: hidden;
   border-radius: var(--radius);
   background: #0d0c0b;
+  max-width: 100%;
 }
 
 .home-hero-visual img {

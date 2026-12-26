@@ -7,8 +7,8 @@ export default function Document() {
       <Head>
         <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-ZKF19K3ZSF" strategy="beforeInteractive" />
-        <Script id="ga4" strategy="beforeInteractive">
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-ZKF19K3ZSF" strategy="afterInteractive" />
+        <Script id="ga4" strategy="afterInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}

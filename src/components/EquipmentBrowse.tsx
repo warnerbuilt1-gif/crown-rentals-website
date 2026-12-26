@@ -49,6 +49,8 @@ export default function EquipmentBrowse({
     setTag(next)
   }
 
+  const prioritizeFirstImage = router.pathname === '/equipment' || router.pathname === '/equipment/'
+
   const machines = useMemo(() => {
     const needle = query.trim().toLowerCase()
     return FLEET.filter((item) => {
@@ -107,6 +109,9 @@ export default function EquipmentBrowse({
                     alt={item.alt}
                     fill
                     sizes="(max-width: 800px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                    priority={prioritizeFirstImage && index === 0}
+                    fetchPriority={prioritizeFirstImage && index === 0 ? 'high' : undefined}
+                    loading={prioritizeFirstImage && index === 0 ? 'eager' : undefined}
                     style={{ objectFit: item.fit, objectPosition: item.imagePosition }}
                     onError={(event) => {
                       event.currentTarget.style.display = 'none'

@@ -17,7 +17,7 @@ export default function Contact() {
       <main id="main">
         <section className="page-hero">
           <p className="kicker">{SITE_CITY}, Montana · Run by {SITE_OWNER}</p>
-          <h1>Book dates</h1>
+          <h1>Contact Crown Rentals</h1>
           <p>
             Use the calendar to pick the machines and dates. Guest checkout, no account. Neal confirms, then sends a card link for the deposit.
           </p>

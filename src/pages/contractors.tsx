@@ -59,7 +59,7 @@ export default function Contractors() {
           <p className="kicker">Accounts</p>
           <h1>Contractor accounts</h1>
           <p>
-            Set up a contractor account for rentals in Anaconda, Butte, and nearby towns.
+            Set up a contractor account for rentals. Serving Southwest Montana.
           </p>
           <div className="hero-actions page-actions">
             <PhoneLink className="btn-primary" />
