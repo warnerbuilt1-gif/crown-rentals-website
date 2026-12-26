@@ -11,7 +11,12 @@ type Props = { category: string }
 
 export default function CategoryPage({ category }: Props) {
   const item = EQUIPMENT_CATEGORIES.find((entry) => entry.id === category) ?? EQUIPMENT_CATEGORIES[0]
-  const title = `${item.label} Rental in Anaconda, MT | ${SITE_NAME}`
+  const title =
+    item.id === 'hand-tools'
+      ? `Hand Tool Rentals in Anaconda, MT | ${SITE_NAME}`
+      : item.id === 'lifts'
+        ? `Lift Rentals in Anaconda, MT | ${SITE_NAME}`
+        : `${item.label} Rental in Anaconda, MT | ${SITE_NAME}`
   const description = `Rent ${item.label.toLowerCase()} equipment in Anaconda, MT. Day and week rates, no sales tax. Call Crown Rentals.`
 
   return (
@@ -27,7 +32,7 @@ export default function CategoryPage({ category }: Props) {
         <div className="equipment-tabs">
           <EquipmentBrowse category={item.id} />
         </div>
-        <EquipmentDetails category={item.id} />
+        <EquipmentDetails category={item.id} hideDelivery />
         <section className="section">
           <div className="section-shell">
             <h2>Delivery towns</h2>

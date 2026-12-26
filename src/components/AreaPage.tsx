@@ -2,8 +2,7 @@ import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import Seo from '../components/Seo'
-import PhoneLink from '../components/PhoneLink'
-import { EQUIPMENT_CATEGORIES, SERVICE_AREAS, SITE_ADDRESS, SITE_DELIVERY_LINE, SITE_NAME } from '../config/site'
+import { EQUIPMENT_CATEGORIES, SERVICE_AREAS, SITE_ADDRESS, SITE_NAME, SITE_PHONE_TEL_URI } from '../config/site'
 
 type Area = (typeof SERVICE_AREAS)[number]
 
@@ -13,10 +12,7 @@ export default function AreaPage({ area }: { area: Area }) {
     area.slug === 'anaconda-mt'
       ? `Anaconda Equipment Rental | ${SITE_NAME}`
       : `Equipment Rental in ${area.city}, MT | ${SITE_NAME}`
-  const description =
-    area.slug === 'anaconda-mt'
-      ? area.lead
-      : `Rent a skid steer, mini excavator, boom lift, and compaction in ${area.city}, MT. ${SITE_DELIVERY_LINE} Call Crown Rentals.`
+  const description = area.lead
 
   return (
     <>
@@ -28,8 +24,8 @@ export default function AreaPage({ area }: { area: Area }) {
           <h1>Equipment rental in {area.city}, MT</h1>
           <p>{area.lead}</p>
           <div className="hero-actions">
-            <Link href="/book/" className="btn-primary">Check availability</Link>
-            <PhoneLink className="btn-secondary">Call to reserve</PhoneLink>
+            <Link href="/book/" className="btn-primary">Book dates</Link>
+            <a href={SITE_PHONE_TEL_URI} className="btn-secondary">Call or text</a>
           </div>
         </section>
         <section className="section">

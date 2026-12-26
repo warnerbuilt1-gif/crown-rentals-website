@@ -79,7 +79,7 @@ export default function Home() {
               </div>
             </Reveal>
             <CategoryStrip />
-            <EquipmentBrowse headingId="fleet-heading" homeActions />
+            <EquipmentBrowse headingId="fleet-heading" />
           </div>
         </section>
 

@@ -71,7 +71,13 @@ export default function EquipmentDetails({ category, slug, hideDelivery = false 
                 ))}
               </p>
             ) : null}
-            <SpecList specs={machine.specs} />
+            <SpecList
+              specs={
+                machine.slug === 'excavator'
+                  ? machine.specs.filter((spec) => !['Weight', 'Power', 'Dig depth'].includes(spec.label))
+                  : machine.specs
+              }
+            />
           </div>
         </article>
       ))}

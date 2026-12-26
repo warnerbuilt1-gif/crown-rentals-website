@@ -33,7 +33,7 @@ export default function Hero() {
         <ReserveButton className="btn-secondary" />
         <PhoneLink className="btn-secondary" />
       </div>
-      <p className="hero-note">Skid steer · Mini excavator · Z-boom · Compaction · Concrete tools</p>
+      <p className="hero-note">Skid steer · Mini excavator · Genie Z-34/22 · Compaction · Concrete tools</p>
     </section>
   )
 }
