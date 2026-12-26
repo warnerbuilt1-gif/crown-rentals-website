@@ -114,28 +114,51 @@ function itemRental(item: FleetItem, days: number, weeks: number, rest: number) 
 export function buildQuote(items: FleetItem[], days: number, delivery: boolean): QuoteResult {
   const weeks = Math.floor(days / 7)
   const rest = days % 7
-  const callItems = items.filter((item) => item.dailyRate == null)
+  const pendingItems = items.filter((item) => item.dailyRate == null)
   const rental = items.reduce((sum, item) => sum + itemRental(item, days, weeks, rest), 0)
   const deposit = items.reduce((sum, item) => sum + (item.deposit ?? 0), 0)
-  const depositKnown = items.every((item) => item.deposit != null)
+  const pendingDepositItems = items.filter((item) => item.deposit == null && item.dailyRate == null)
+  const callDepositItems = items.filter((item) => item.deposit == null && item.dailyRate != null)
   const deliveryFee = delivery ? SITE_DELIVERY_FEE : 0
   const due = rental + deliveryFee
   const names = items.map((item) => item.name).join(', ') || 'Choose equipment'
-  const callNames = callItems.map((item) => item.name).join(', ')
+  const pendingNames = pendingItems.map((item) => item.name).join(', ')
+  const callDepositNames = callDepositItems.map((item) => item.name).join(', ')
+  const rentalValue =
+    pendingItems.length === 0
+      ? formatUsd(rental)
+      : rental === 0
+        ? '$[PLACEHOLDER]'
+        : `${formatUsd(rental)} plus ${pendingNames} ($[PLACEHOLDER])`
+  const depositValue =
+    pendingDepositItems.length === 0 && callDepositItems.length === 0
+      ? formatUsd(deposit)
+      : pendingDepositItems.length > 0 && callDepositItems.length === 0 && deposit === 0
+        ? '$[PLACEHOLDER]'
+        : pendingDepositItems.length > 0 && callDepositItems.length === 0
+          ? `${formatUsd(deposit)} plus $[PLACEHOLDER]`
+          : deposit === 0 && pendingDepositItems.length === 0
+            ? 'Call for deposit'
+            : `${deposit === 0 ? '' : `${formatUsd(deposit)} plus `}${[
+                pendingDepositItems.length ? '$[PLACEHOLDER]' : '',
+                callDepositItems.length ? `call for ${callDepositNames}` : '',
+              ]
+                .filter(Boolean)
+                .join(' and ')}`
   const lines = [
     { label: 'Equipment', value: names },
     { label: 'Days', value: String(days) },
     weeks > 0 ? { label: 'Week billing', value: `${weeks} × ${SITE_WEEKLY_DAYS}-day week` } : null,
     {
       label: 'Rental',
-      value: callItems.length === 0 ? formatUsd(rental) : rental === 0 ? 'Call for rate' : `${formatUsd(rental)} plus ${callNames} (call for rate)`,
+      value: rentalValue,
     },
     { label: 'Delivery', value: delivery ? SITE_DELIVERY_LINE : 'Yard pickup free' },
     {
       label: 'Deposit hold',
-      value: depositKnown ? formatUsd(deposit) : deposit === 0 ? 'Call for deposit' : `${formatUsd(deposit)} plus call for ${callNames}`,
+      value: depositValue,
     },
-    { label: 'Est. due', value: callItems.length ? 'Call to confirm' : formatUsd(due) },
+    { label: 'Est. due', value: pendingItems.length ? '$[PLACEHOLDER]' : formatUsd(due) },
   ].filter(Boolean) as { label: string; value: string }[]
 
   return { days, rental, deliveryFee, deposit, due, lines }

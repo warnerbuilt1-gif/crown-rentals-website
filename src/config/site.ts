@@ -426,6 +426,39 @@ export const FLEET = [
     fit: 'contain',
     alt: "18' hydraulic dump trailer",
   },
+  {
+    slug: 'lawn-vacuum',
+    name: 'Agri-Fab 45-0577 Tow-Behind Lawn Vacuum',
+    kicker: 'Lawn vacuum',
+    category: 'landscaping',
+    groups: ['landscaping'],
+    featured: false,
+    status: 'Available now',
+    dailyRate: null,
+    weeklyRate: null,
+    deposit: null,
+    summary:
+      'Tow-behind hard-top lawn vacuum for fast leaf, pine needle, and grass cleanup on big yards and acreage. Powered by a 212cc Predator gas engine with a 32 cu. ft. tilt-back dump hopper so you make fewer trips.',
+    details:
+      'Agri-Fab 45-0577 tow-behind lawn vacuum. 32 cu. ft. (26 bushels) hopper. Predator 212cc 4-cycle OHV gas engine with recoil start. 6 in. diameter × 10.5 ft. hose. Fits right-side discharge mower decks up to 54 in. wide. Requires a riding mower or lawn tractor with a rear hitch pin and right-side discharge deck (up to 54 in.).',
+    renterNote:
+      'Requires a riding mower or lawn tractor with a rear hitch pin and right-side discharge deck (up to 54 in.).',
+    specs: [
+      { label: 'Capacity', value: '32 cu. ft. (26 bushels)' },
+      { label: 'Engine', value: 'Predator 212cc 4-cycle OHV gas (recoil start)' },
+      { label: 'Hose', value: '6 in. diameter × 10.5 ft. length' },
+      { label: 'Deck Fit', value: 'Right-side discharge mower decks up to 54 in. wide' },
+      { label: 'Hopper', value: 'Vented poly hard-top with tilt-back dump' },
+      { label: 'Tires', value: '15 in. × 6 in. pneumatic' },
+      { label: 'Dimensions', value: '96 in. L × 62 in. H' },
+      { label: 'Weight', value: '~330 lbs' },
+    ],
+    image: '/lawn-vacuum.jpg',
+    gallery: ['/lawn-vacuum.jpg'],
+    imagePosition: 'center center',
+    fit: 'contain',
+    alt: 'Agri-Fab 45-0577 tow-behind lawn vacuum, side view',
+  },
 ] as const
 
 const SPEC_GAP = '[PLACEHOLDER: spec]'
@@ -506,6 +539,10 @@ const MACHINE_FACTS: Record<
   'finishing-tools': {
     rentalLabel: 'Finishing Tools',
     goodFor: ['Floating', 'Edging', 'Grooving'],
+  },
+  'lawn-vacuum': {
+    rentalLabel: 'Lawn Vacuum',
+    goodFor: ['Leaf cleanup', 'Pine needles', 'Grass cleanup'],
   },
 }
 
@@ -715,7 +752,7 @@ export const CONTRACT_TERMS = [
 export function machineSeo(slug: string) {
   const machine = FLEET.find((item) => item.slug === slug)
   const label = machineRentalLabel(slug)
-  const rate = machine?.dailyRate == null ? 'Call for the day rate' : `${formatUsd(machine.dailyRate)} a day`
+  const rate = machine?.dailyRate == null ? '$[PLACEHOLDER] a day' : `${formatUsd(machine.dailyRate)} a day`
   const rental =
     label === 'Knee Boards'
       ? 'Rent knee boards'

@@ -15,12 +15,17 @@ export default function PriceBlock({ dailyRate, deposit, weeklyRate, fourWeekRat
     return (
       <div className={`price-block${compact ? ' is-compact' : ''}`}>
         <p className="equip-price">
-          <strong>Call for rate</strong>
+          <strong>$[PLACEHOLDER]</strong>
+          <span> / day</span>
         </p>
         <ul className="price-lines">
           <li>
+            <span>Week</span>
+            <strong>$[PLACEHOLDER] / week</strong>
+          </li>
+          <li>
             <span>Deposit hold</span>
-            <strong>{deposit == null ? 'Call' : formatUsd(deposit)}</strong>
+            <strong>{deposit == null ? '$[PLACEHOLDER]' : formatUsd(deposit)}</strong>
           </li>
           {compact || hideDelivery ? null : <li className="price-line-rule">{SITE_DELIVERY_LINE}</li>}
         </ul>

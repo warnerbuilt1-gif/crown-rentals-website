@@ -46,7 +46,7 @@ export function fleetFourWeekRate(item: PricedItem) {
 }
 
 export function fleetPriceLine(item: PricedItem) {
-  if (item.dailyRate == null) return 'Call for rate'
+  if (item.dailyRate == null) return '$[PLACEHOLDER] / day · $[PLACEHOLDER] / week'
   const week = fleetWeekRate(item)
   return `${formatUsd(item.dailyRate)} / day · ${formatUsd(week ?? 0)} / week`
 }

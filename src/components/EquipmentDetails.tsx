@@ -75,6 +75,12 @@ export default function EquipmentDetails({ category, slug, hideDelivery = false 
                 {machineGoodFor(machine.slug).join(', ')}
               </p>
             ) : null}
+            {'renterNote' in machine && machine.renterNote ? (
+              <p className="detail-good-for">
+                <span>Note for renters</span>
+                {machine.renterNote}
+              </p>
+            ) : null}
             <SpecList specs={machineKeySpecs(machine.slug)} />
             {machine.slug === 'skid-steer' ? (
               <p className="detail-attach">
