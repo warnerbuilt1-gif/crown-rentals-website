@@ -651,7 +651,7 @@ export const HOME_FAQS = [
   {
     question: 'What does a day rate include?',
     answer:
-      `The price on each card is the rental rate. There is no sales tax. A day is 8 hours on the meter. A week bills as ${SITE_WEEKLY_DAYS} days. The deposit is a separate card hold. ${SITE_DELIVERY_LINE} Attachments are reserved with the skid steer. The standard bucket is included. Other attachments have their own day rate.`,
+      `The price on each card is the rental rate. There is no sales tax. A day is 8 hours on the meter. See each card for weekly rates. The deposit is a separate card hold. ${SITE_DELIVERY_LINE} Attachments are reserved with the skid steer. The standard bucket is included. Other attachments have their own day rate.`,
   },
   {
     question: 'Do you rent concrete finishing tools?',
@@ -800,7 +800,7 @@ export function machineSeo(slug: string) {
             : `Rent a ${label.toLowerCase()}`
   return {
     title: `${label} Rental in Anaconda & Butte, MT | ${SITE_NAME}`,
-    description: `${rental} in Anaconda and Butte, MT. ${rate}. Week bills as ${SITE_WEEKLY_DAYS} days. ${SITE_DELIVERY_LINE}`,
+    description: `${rental} in Anaconda and Butte, MT. ${rate}. See each card for weekly rates. ${SITE_DELIVERY_LINE}`,
   }
 }
 

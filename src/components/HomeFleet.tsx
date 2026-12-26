@@ -17,7 +17,10 @@ const HOME_FLEET_SLUGS = [
   'texas-fresno',
   'knee-boards',
   'finishing-tools',
+  'tilt-deck',
+  'dump-trailer',
   'flatbed-16',
+  'lawn-vacuum',
 ] as const
 
 const FILTERS = [

@@ -8,7 +8,6 @@ import {
   SITE_DELIVERY_LINE,
   SITE_OWNER,
   SITE_PICKUP_WINDOWS,
-  SITE_WEEKLY_DAYS,
   attachmentRateLabel,
   formatUsd,
 } from '../config/site'
@@ -148,7 +147,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
               ))}
             </datalist>
           </label>
-          <p className="contact-note">Standard bucket is included. Other attachments bill by the day. A week is {SITE_WEEKLY_DAYS} days.</p>
+          <p className="contact-note">Standard bucket is included. Other attachments bill by the day. See each card for weekly rates.</p>
         </section>
 
         <section className="booking-panel">
@@ -198,7 +197,7 @@ export default function BookingBoard({ initialSlug = '', compact = false }: Book
               </li>
             ))}
           </ul>
-          <p className="contact-note">A week on the calendar bills as {SITE_WEEKLY_DAYS} days. Deposit is a hold, not extra rent. Neal confirms the number before a card is run.</p>
+          <p className="contact-note">See each card for weekly rates. Deposit is a hold, not extra rent. Neal confirms the number before a card is run.</p>
         </div>
         <div className="stripe-step">
           <p className="kicker">Stripe deposit</p>
