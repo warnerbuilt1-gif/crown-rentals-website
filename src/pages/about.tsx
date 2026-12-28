@@ -1,6 +1,7 @@
 import Seo from '../components/Seo'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import Image from 'next/image'
 import Link from 'next/link'
 import ServiceMap from '../components/ServiceMap'
 import Reveal from '../components/Reveal'
@@ -37,6 +38,14 @@ export default function About() {
               <p>
                 Hours are {SITE_HOURS}.
               </p>
+              <div className="about-yard-photo">
+                <Image
+                  src="/jobsite-cats.jpg"
+                  alt="Cat mini excavator and skid steers on a jobsite"
+                  width={1600}
+                  height={1199}
+                />
+              </div>
             </div>
           </Reveal>
           <Reveal delay={90}>

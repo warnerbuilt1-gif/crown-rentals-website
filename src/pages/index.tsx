@@ -137,6 +137,14 @@ export default function Home() {
               </p>
               <p>Member of the American Rental Association (ARA).</p>
               <p>{SITE_HOURS}</p>
+              <div className="home-about-photo">
+                <Image
+                  src="/jobsite-cats.jpg"
+                  alt="Cat mini excavator and skid steers on a jobsite"
+                  width={1600}
+                  height={1199}
+                />
+              </div>
             </div>
             <aside className="home-construction-card">
               <p>

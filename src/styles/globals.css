@@ -1066,6 +1066,18 @@ img {
   margin-bottom: 0;
 }
 
+.about-yard-photo {
+  margin-top: 1.1rem;
+  overflow: hidden;
+  border-radius: 0.7rem;
+}
+
+.about-yard-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .stack-list {
   margin: 0.2rem 0 1rem;
   padding: 0;
@@ -3357,6 +3369,18 @@ button.btn-primary:disabled {
 
 .home-about p {
   color: var(--muted);
+}
+
+.home-about-photo {
+  margin-top: 1.1rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.home-about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .home-construction-card {

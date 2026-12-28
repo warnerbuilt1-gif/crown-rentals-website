@@ -34,6 +34,14 @@ export default function Attachments() {
                   height={900}
                 />
             </div>
+            <div className="attach-photo attach-photo-wide">
+                <Image
+                  src="/skid-steer-grapple.jpg"
+                  alt="Cat 242D3 skid steer with a grapple"
+                  width={1600}
+                  height={900}
+                />
+            </div>
             <div className="attach-grid attach-grid-full">
               {ATTACHMENTS.map((item) => (
                 <div className="attach-chip" key={item.name}>
