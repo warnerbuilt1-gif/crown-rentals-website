@@ -712,14 +712,6 @@ img {
   margin-bottom: 1.5rem;
 }
 
-.attach-photo-lead {
-  margin-bottom: 3rem;
-}
-
-.attach-photo-job {
-  margin-bottom: 2.25rem;
-}
-
 .attach-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
