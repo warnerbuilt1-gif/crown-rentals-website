@@ -26,7 +26,7 @@ export default function Attachments() {
 
         <section className="section section-flush">
           <div className="section-shell">
-            <div className="attach-photo attach-photo-wide">
+            <div className="attach-photo attach-photo-wide attach-photo-lead">
                 <Image
                   src="/skid-steer-attachments.jpg"
                   alt="Skid steer bucket, forks, grapple, auger, trencher, and breaker"
@@ -34,7 +34,7 @@ export default function Attachments() {
                   height={900}
                 />
             </div>
-            <div className="attach-photo attach-photo-wide">
+            <div className="attach-photo attach-photo-wide attach-photo-job">
                 <Image
                   src="/skid-steer-grapple.jpg"
                   alt="Cat 242D3 skid steer with a grapple"

@@ -712,6 +712,14 @@ img {
   margin-bottom: 1.5rem;
 }
 
+.attach-photo-lead {
+  margin-bottom: 3rem;
+}
+
+.attach-photo-job {
+  margin-bottom: 2.25rem;
+}
+
 .attach-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1064,18 +1072,6 @@ img {
 
 .about-panel p:last-child {
   margin-bottom: 0;
-}
-
-.about-yard-photo {
-  margin-top: 1.1rem;
-  overflow: hidden;
-  border-radius: 0.7rem;
-}
-
-.about-yard-photo img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 
 .stack-list {
