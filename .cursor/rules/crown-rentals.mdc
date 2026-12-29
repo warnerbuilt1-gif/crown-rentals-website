@@ -23,6 +23,13 @@ Project: crownrentalsmt.com for Crown Rentals (Anaconda/Butte, Montana). Next.js
 - Verify with ONE production build (`npm run build`). If it fails, fix once; if it fails again, stop and show me the error.
 - Don't commit or push unless I ask.
 
+## Deploy
+- `git push` to `main` is not done. Vercel still has to build and alias production.
+- After a push, wait until the Vercel production deployment for that exact commit SHA is `READY`.
+- Then fetch `https://crownrentalsmt.com/` and confirm the change is in the live HTML.
+- Do not say the change is live, finished, or done until that live check passes.
+- If production is still `BUILDING` or `QUEUED`, wait and check again. If it is `ERROR`, stop and show the error.
+
 ## Quality
 - Don't break booking, the calendar, forms, links or the mobile layout.
 
