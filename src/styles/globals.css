@@ -3218,7 +3218,7 @@ button.btn-primary:disabled {
 .home-hero-visual {
   position: relative;
   min-height: 16rem;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1503 / 1406;
   overflow: hidden;
   border-radius: var(--radius);
   background: #0d0c0b;
@@ -3450,7 +3450,6 @@ button.btn-primary:disabled {
 
   .home-hero-visual {
     min-height: 22rem;
-    height: 100%;
   }
 
   .home-trust-strip {
