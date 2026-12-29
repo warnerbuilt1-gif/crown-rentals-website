@@ -44,8 +44,8 @@ export default function Home() {
           </div>
           <div className="home-hero-visual">
             <Image
-              src="/skid-steer-cat.jpg"
-              alt="Caterpillar 242D3 skid steer loader"
+              src="/cat-excavator-job.jpg"
+              alt="Cat mini excavator on a jobsite"
               fill
               sizes="(max-width: 979px) 100vw, 36rem"
               priority
